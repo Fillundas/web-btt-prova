@@ -1,0 +1,106 @@
+media:
+  - name: noticies
+    label: Fotos de notícies
+    input: public/imatges
+    output: /imatges
+    categories: [image]
+    rename: safe
+content:
+  - name: noticies
+    label: Notícies
+    type: collection
+    path: src/contingut/noticies
+    format: json
+    filename: '{year}-{month}-{day}-{primary}.json'
+    view:
+      primary: titol
+      fields: [titol, data, categoria, posicio, visible]
+      sort: [data, titol]
+      default: { sort: data, order: desc }
+    fields:
+      - { name: titol, label: Títol, type: string, required: true }
+      - { name: data, label: Data, type: date, description: La notícia més recent surt primera. }
+      - name: categoria
+        label: Categoria
+        type: select
+        required: true
+        default: club
+        options:
+          values:
+            - { value: club, label: Club }
+            - { value: competicio, label: Competició }
+            - { value: partides, label: Partides obertes }
+            - { value: escola, label: Escola }
+      - { name: foto, label: Foto, type: image, required: true, options: { extensions: [jpg, jpeg, png, webp], maxsize: 3MB } }
+      - name: foto_enquadrament
+        label: Part de la foto que es veu
+        type: select
+        default: centre
+        options:
+          values:
+            - { value: dalt, label: Dalt }
+            - { value: centre, label: Centre }
+            - { value: baix, label: Baix }
+      - { name: foto_descripcio, label: Descripció de la foto, type: string, description: Per a les persones que no poden veure la imatge. }
+      - { name: text, label: Text, type: text, required: true }
+      - { name: posicio, label: Posició fixa, type: number, options: { min: 1 }, description: "Opcional. 1 = sempre la primera. Si es deixa buit, s'ordena per data." }
+      - { name: visible, label: Visible a la web, type: boolean, default: true }
+      - name: es
+        label: Castellà (opcional)
+        type: object
+        fields:
+          - { name: titol, label: Títol en castellà, type: string }
+          - { name: text, label: Text en castellà, type: text }
+          - { name: foto_descripcio, label: Descripció de la foto en castellà, type: string }
+      - name: en
+        label: Anglès (opcional)
+        type: object
+        fields:
+          - { name: titol, label: Títol en anglès, type: string }
+          - { name: text, label: Text en anglès, type: text }
+          - { name: foto_descripcio, label: Descripció de la foto en anglès, type: string }
+
+  - name: torneigs
+    label: Torneigs
+    type: collection
+    path: src/contingut/torneigs
+    format: json
+    filename: '{year}-{month}-{day}-{primary}.json'
+    view:
+      primary: nom
+      fields: [nom, data_inici, tipus, visible]
+      sort: [data_inici, nom]
+      default: { sort: data_inici, order: desc }
+    fields:
+      - { name: nom, label: Nom del torneig, type: string, required: true }
+      - name: tipus
+        label: Tipus
+        type: select
+        required: true
+        default: federat
+        options:
+          values:
+            - { value: federat, label: "Federat (inscripció a la web de la federació)" }
+            - { value: local, label: "Local del club (inscripció amb Google Forms)" }
+      - { name: data_inici, label: Primer dia, type: date, default: "", description: "Si es deixa buit, surt «Data per confirmar»." }
+      - { name: data_fi, label: Últim dia, type: date, default: "", description: Deixa-ho buit si dura un sol dia. }
+      - { name: lloc, label: Lloc, type: string, default: Platja de la Paella }
+      - { name: categories, label: Categories, type: string }
+      - { name: cartell, label: Cartell, type: image, options: { extensions: [jpg, jpeg, png, webp], maxsize: 3MB } }
+      - { name: inscripcio_enllac, label: Enllaç d'inscripció, type: string, description: Enllaç de la federació o del Google Forms. Ha de començar per https:// }
+      - { name: inscripcio_fins, label: Últim dia per inscriure's, type: date, default: "", description: "L'endemà el botó desapareix sol." }
+      - { name: quadres_enllac, label: Enllaç a quadres i horaris, type: string }
+      - { name: resultats_enllac, label: Enllaç als resultats, type: string, description: Es mostra quan el torneig ja ha passat. }
+      - { name: visible, label: Visible a la web, type: boolean, default: true }
+      - name: es
+        label: Castellà (opcional)
+        type: object
+        fields:
+          - { name: nom, label: Nom en castellà, type: string }
+          - { name: categories, label: Categories en castellà, type: string }
+      - name: en
+        label: Anglès (opcional)
+        type: object
+        fields:
+          - { name: nom, label: Nom en anglès, type: string }
+          - { name: categories, label: Categories en anglès, type: string }

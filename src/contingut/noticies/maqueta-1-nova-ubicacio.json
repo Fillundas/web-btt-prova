@@ -1,0 +1,19 @@
+{
+  "titol": "Nova ubicació de les competicions",
+  "categoria": "competicio",
+  "foto": "/imatges/btt-noticia-nova-ubicacio.jpg",
+  "foto_enquadrament": "centre",
+  "foto_descripcio": "Vista aèria de la Platja de la Paella amb el logotip del club",
+  "text": "Els torneigs oficials del club es juguen ara a la zona esportiva de la Platja de la Paella.",
+  "visible": true,
+  "es": {
+    "titol": "Nueva ubicación de las competiciones",
+    "text": "Los torneos oficiales del club se juegan ahora en la zona deportiva de la Platja de la Paella.",
+    "foto_descripcio": "Vista aérea de la Platja de la Paella con el logotipo del club"
+  },
+  "en": {
+    "titol": "New venue for competitions",
+    "text": "The club's official tournaments are now played in the Platja de la Paella sports area.",
+    "foto_descripcio": "Aerial view of Platja de la Paella with the club logo"
+  }
+}

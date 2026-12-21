@@ -1,0 +1,28 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+import NoticiesLlista from '../components/NoticiesLlista.astro';
+---
+<Pagina l="ca" pagina="actualitat" titol="Actualitat · Club Esportiu Beach Tennis Torredembarra">
+<section class="btt-seccio btt-fons-blau btt-cap-pagina">
+  <div class="btt-caixa">
+    <h1 class="btt-titol-1">Actualitat del club</h1>
+    <p class="btt-text-gran btt-blanc">Notícies, partides obertes, torneigs i vida del club.</p>
+  </div>
+</section>
+
+<section class="btt-seccio btt-fons-blanc">
+  <div class="btt-caixa" style="gap: 48px;">
+    <NoticiesLlista l="ca">
+      <aside class="btt-targeta btt-fons-blau" style="justify-content: center; padding: 32px; border-top: 6px solid #F7E01F;">
+        <h2 class="btt-titol-3 btt-blanc" style="font-size: 30px;">Segueix-nos</h2>
+        <p class="btt-blanc">Fotos, vídeos i l'última hora del club a les xarxes.</p>
+        <div class="btt-xarxes">
+          <a class="btt-enllac" href="https://www.instagram.com/beachtennistorredembarra/">Instagram</a>
+          <a class="btt-enllac" href="https://www.tiktok.com/@beachtennistorredembarra">TikTok</a>
+          <a class="btt-enllac" href="https://www.facebook.com/BTTorredembarra/">Facebook</a>
+        </div>
+      </aside>
+    </NoticiesLlista>
+  </div>
+</section>
+</Pagina>

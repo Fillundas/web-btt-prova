@@ -1,0 +1,6 @@
+---
+// Mostra un text i ressalta en groc els avisos entre claudàtors: [CONFIRMAR: ...], [PROVA]...
+const { text } = Astro.props;
+const trossos = text.split(/(\[[A-ZÀ-Ú]{4,}[^\]]*\])/);
+---
+{trossos.map((t: string) => (/^\[[A-ZÀ-Ú]{4,}/.test(t) ? <span class="btt-pendent">{t}</span> : t))}

@@ -1,0 +1,13 @@
+---
+// Enllaç d'inscripció. torneigs.js el tanca sol quan passa la data límit.
+import { avui } from '../lib/dades';
+import { T } from '../lib/idioma';
+const { t, l, boto = false } = Astro.props;
+const tancat = !!t.inscripcio_fins && t.inscripcio_fins < avui();
+---
+{t.inscripcio_enllac && (
+  <Fragment>
+    <a class={boto ? 'btt-boto btt-boto-principal' : 'btt-enllac'} href={t.inscripcio_enllac} target="_blank" rel="noopener" data-obert-fins={t.inscripcio_fins} hidden={tancat}>{boto ? T[l].inscriute : T[l].inscripcions}</a>
+    {t.inscripcio_fins && <span class="btt-text-petit" data-tancat-des={t.inscripcio_fins} hidden={!tancat}>{T[l].tancades}</span>}
+  </Fragment>
+)}

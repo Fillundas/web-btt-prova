@@ -1,0 +1,17 @@
+{
+  "nom": "Campionat de Catalunya",
+  "tipus": "federat",
+  "data_inici": "2026-03-07",
+  "data_fi": "2026-03-08",
+  "lloc": "Platja de la Paella",
+  "categories": "Individual absolut, dobles mixt, júnior masculí i sènior +40",
+  "es": {
+    "nom": "Campeonato de Cataluña",
+    "categories": "Individual absoluto, dobles mixto, júnior masculino y sénior +40"
+  },
+  "en": {
+    "nom": "Catalan Championship",
+    "categories": "Open singles, mixed doubles, boys' junior and seniors 40+"
+  },
+  "visible": true
+}

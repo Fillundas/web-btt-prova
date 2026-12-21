@@ -1,0 +1,20 @@
+{
+  "titol": "Campionat de Catalunya 2026",
+  "data": "2026-03-08",
+  "categoria": "competicio",
+  "foto": "/imatges/btt-noticia-campionat-catalunya-2026.jpg",
+  "foto_enquadrament": "dalt",
+  "foto_descripcio": "Una voluntària reparteix fruita a la taula d'inscripcions del Campionat de Catalunya",
+  "text": "El 7 i 8 de març vam estrenar la nova seu a la Platja de la Paella amb el Campionat de Catalunya: individual absolut, dobles mixt, júnior masculí i sènior +40.",
+  "visible": true,
+  "es": {
+    "titol": "Campeonato de Cataluña 2026",
+    "text": "El 7 y 8 de marzo estrenamos la nueva sede en la Platja de la Paella con el Campeonato de Cataluña: individual absoluto, dobles mixto, júnior masculino y sénior +40.",
+    "foto_descripcio": "Una voluntaria reparte fruta en la mesa de inscripciones del Campeonato de Cataluña"
+  },
+  "en": {
+    "titol": "Catalan Championship 2026",
+    "text": "On 7 and 8 March we opened our new venue at Platja de la Paella with the Catalan Championship: open singles, mixed doubles, boys' junior and seniors 40+.",
+    "foto_descripcio": "A volunteer hands out fruit at the Catalan Championship registration desk"
+  }
+}

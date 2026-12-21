@@ -1,0 +1,14 @@
+{
+  "nom": "Campionat de Catalunya per equips",
+  "tipus": "federat",
+  "data_inici": "2026-10-10",
+  "data_fi": "2026-10-11",
+  "lloc": "Platja de la Paella",
+  "es": {
+    "nom": "Campeonato de Cataluña por equipos"
+  },
+  "en": {
+    "nom": "Catalan Team Championship"
+  },
+  "visible": true
+}

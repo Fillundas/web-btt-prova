@@ -1,0 +1,123 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+import TorneigsCompeticio from '../components/TorneigsCompeticio.astro';
+import TorneigsPassats from '../components/TorneigsPassats.astro';
+---
+<Pagina l="ca" pagina="competicio" titol="Competició · Club Esportiu Beach Tennis Torredembarra">
+<section class="btt-seccio btt-fons-blau btt-cap-pagina">
+  <div class="btt-caixa">
+    <h1 class="btt-titol-1">Competició</h1>
+    <p class="btt-text-gran btt-blanc">Torneigs, quadres, resultats i l'històric del club, tot en un sol lloc.</p>
+    <div class="btt-subnav">
+      <a class="btt-enllac" href="#calendari">Calendari</a>
+      <a class="btt-enllac" href="#lliga-catalana">Lliga Catalana</a>
+      <a class="btt-enllac" href="#campionat-catalunya">Campionat de Catalunya</a>
+      <a class="btt-enllac" href="#campionat-espanya">Campionat d'Espanya</a>
+      <a class="btt-enllac" href="#historic">Històric</a>
+  </div>
+  </div>
+</section>
+
+<TorneigsCompeticio l="ca" />
+
+<section class="btt-seccio btt-fons-clar" id="lliga-catalana">
+  <div class="btt-caixa">
+    <div class="btt-fila btt-fila-meitats">
+      <div class="btt-col">
+
+        <img class="btt-foto" style="height: 340px;" src="imatges/btt-lliga-catalana.jpg"
+             alt="Jugador del club colpejant la pilota mentre la sorra salta">
+      </div>
+      <div class="btt-col">
+        <p class="btt-meta">Competició per equips</p>
+        <h2 class="btt-titol-2">Lliga Catalana</h2>
+        <p><span class="btt-pendent">[TEXT: què és la Lliga Catalana, format, quins equips hi presenta el club i en quines categories]</span></p>
+        <p><strong>Temporada:</strong> <span class="btt-pendent">[ANY]</span> · <strong>Classificació:</strong> <span class="btt-pendent">[POSICIÓ ACTUAL]</span></p>
+        <div class="btt-botons">
+          <a class="btt-boto btt-boto-blau" href="[URL_LLIGA_CATALANA]">Calendari i classificació</a>
+        </div>
+      </div>
+  </div>
+  </div>
+</section>
+
+<section class="btt-seccio btt-fons-blanc" id="campionat-catalunya">
+  <div class="btt-caixa">
+    <div class="btt-fila btt-fila-meitats btt-invertit">
+      <div class="btt-col">
+
+        <img class="btt-foto" style="height: 340px;" src="imatges/btt-campionat-catalunya-equips.jpg"
+             alt="Jugador del club es llança a la sorra davant de la pancarta Torredembarra és esport">
+      </div>
+      <div class="btt-col">
+        <p class="btt-meta">A la Platja de la Paella</p>
+        <h2 class="btt-titol-2">Campionat de Catalunya</h2>
+        <p>La zona esportiva de la Platja de la Paella és la nova seu de les competicions oficials del club. El 2026 hi ha acollit dues edicions del Campionat de Catalunya.</p>
+      </div>
+  </div>
+    <div class="btt-fila btt-fila-3">
+      <div class="btt-targeta">
+        <p class="btt-meta">7 i 8 de març de 2026</p>
+        <h3 class="btt-titol-3">Campionat de Catalunya</h3>
+        <p>Individual absolut, dobles mixt, júnior masculí i sènior +40. Primer campionat a la nova seu de la Platja de la Paella.</p>
+        <p class="btt-text-petit"><span class="btt-pendent">[RESULTATS]</span></p>
+      </div>
+      <div class="btt-targeta">
+        <p class="btt-meta">10 i 11 d'octubre de 2026</p>
+        <h3 class="btt-titol-3">Campionat de Catalunya per equips</h3>
+        <p><span class="btt-pendent">[TEXT: equips participants, categories i paper del club]</span></p>
+        <p class="btt-text-petit"><span class="btt-pendent">[RESULTATS]</span></p>
+      </div>
+  </div>
+  </div>
+</section>
+
+<section class="btt-seccio btt-fons-blau" id="campionat-espanya">
+  <div class="btt-caixa">
+    <div class="btt-fila btt-fila-meitats">
+      <div class="btt-col">
+
+        <img class="btt-foto" style="height: 380px;" src="imatges/btt-campionat-espanya.jpg"
+             alt="Jugadora del club preparant el servei a la Platja de la Paella">
+      </div>
+      <div class="btt-col">
+        <p class="btt-avantitol">Organitzat pel club</p>
+        <h2 class="btt-titol-2 btt-blanc">Campionat d'Espanya</h2>
+        <p class="btt-blanc">El 2024, Torredembarra va acollir el Campeonato de España de tenis platja, amb quadres de dobles masculí, femení i mixt, i d'individual masculí i femení.</p>
+        <p class="btt-text-petit btt-blanc"><span class="btt-pendent">[CONFIRMAR: edicions anteriors organitzades pel club (2002, 2003, 2004, 2005?)]</span></p>
+
+        <ul class="btt-llista-enllacos">
+          <li><a href="https://beachtennistorredembarra.com/wp-content/uploads/2024/04/Fact-Sheet_Campeonato-de-Espana.pdf">Fitxa del torneig 2024 (PDF) →</a></li>
+          <li><a href="https://beachtennistorredembarra.com/wp-content/uploads/2024/05/ENTRY-LIST-Final_3.pdf">Llista d'inscrits 2024 (PDF) →</a></li>
+          <li><a href="https://beachtennistorredembarra.com/wp-content/uploads/2024/05/MIXTO.pdf">Quadre de dobles mixt 2024 (PDF) →</a></li>
+          <li><a href="[URL_QUADRES_2024]">Tots els quadres 2024 →</a></li>
+        </ul>
+      </div>
+  </div>
+  </div>
+</section>
+
+<section class="btt-seccio btt-fons-clar" id="historic">
+  <div class="btt-caixa">
+    <h2 class="btt-titol-2">Històric i resultats</h2>
+    <div class="btt-fila btt-fila-3">
+      <div class="btt-targeta btt-targeta-blanca">
+        <p class="btt-xifra">2026</p>
+        <p>Campionat de Catalunya (març) i Campionat de Catalunya per equips (octubre).</p>
+        <p class="btt-text-petit"><span class="btt-pendent">[ENLLAÇ: resultats i fotos]</span></p>
+      </div>
+      <div class="btt-targeta btt-targeta-blanca">
+        <p class="btt-xifra">2025</p>
+        <p><span class="btt-pendent">[TORNEIGS DE LA TEMPORADA]</span></p>
+        <p class="btt-text-petit"><span class="btt-pendent">[ENLLAÇ: resultats i fotos]</span></p>
+      </div>
+      <div class="btt-targeta btt-targeta-blanca">
+        <p class="btt-xifra">2024</p>
+        <p>Campeonato de España de tenis platja a Torredembarra.</p>
+        <p class="btt-text-petit"><a class="btt-enllac" href="#campionat-espanya">Veure el Campionat d'Espanya →</a></p>
+      </div>
+  </div>
+    <TorneigsPassats l="ca" />
+  </div>
+</section>
+</Pagina>

@@ -1,0 +1,24 @@
+---
+import { noticies } from '../lib/dades';
+import { mesAny } from '../lib/idioma';
+import Text from './Text.astro';
+const { l } = Astro.props;
+const llista = await noticies(l);
+// Files de tres; l'última casella és la targeta de xarxes (slot)
+const caselles = [...llista, null];
+const files = [];
+for (let i = 0; i < caselles.length; i += 3) files.push(caselles.slice(i, i + 3));
+---
+{files.map((fila) => (
+  <div class="btt-fila btt-fila-3" style="gap: 40px 24px;">
+    {fila.map((n) => n ? (
+      <article class="btt-col">
+        <img class="btt-foto" style={`height: 220px;${n.enquadrament ? ` object-position: ${n.enquadrament};` : ''}`} src={n.foto} alt={n.alt}>
+        <p class="btt-meta">{n.categoria}{n.data && ` · ${mesAny(n.data, l)}`}</p>
+        <h2 class="btt-noticia-titol"><Text text={n.titol} /></h2>
+        <p class="btt-text-petit btt-paragrafs"><Text text={n.text} /></p>
+      </article>
+    ) : <slot />)}
+    {Array.from({ length: 3 - fila.length }, () => <div class="btt-farciment" aria-hidden="true"></div>)}
+  </div>
+))}

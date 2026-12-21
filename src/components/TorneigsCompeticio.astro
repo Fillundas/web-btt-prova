@@ -1,0 +1,53 @@
+---
+// Pròxim torneig + calendari
+import { avui, torneigs } from '../lib/dades';
+import { T, dies } from '../lib/idioma';
+import Text from './Text.astro';
+import Inscripcio from './Inscripcio.astro';
+const { l } = Astro.props;
+const t9 = T[l as keyof typeof T];
+const tots = await torneigs(l);
+const hoy = avui();
+const futur = (t: any) => !t.ultimDia || t.ultimDia >= hoy;
+const primer = tots.find(futur);
+---
+<section class="btt-seccio btt-fons-blanc" id="proxim-torneig">
+  <div class="btt-caixa" data-llista data-maxim="1">
+    {tots.map((t) => (
+      <div class="btt-fila btt-fila-meitats" data-fins={t.ultimDia ?? ''} hidden={t !== primer}>
+        <div class="btt-targeta btt-destacat">
+          <p class="btt-meta">{t9.proximTorneig}</p>
+          <h2 class="btt-titol-2"><Text text={t.nom} /></h2>
+          <p>{t.data_inici ? dies(t.data_inici, t.data_fi, l) : <span class="btt-pendent">{t9.dataPendent}</span>}{t.lloc && ` · ${t.lloc}`}{t.categories && ` · ${t.categories}`}</p>
+          {t.inscripcio_enllac
+            ? t.inscripcio_fins && <p class="btt-text-petit" data-obert-fins={t.inscripcio_fins} hidden={t.inscripcio_fins < hoy}>{t9.fins} {dies(t.inscripcio_fins, undefined, l)}</p>
+            : <p class="btt-text-petit">{t9.aviat}</p>}
+          <div class="btt-botons" style="margin-top: 8px;">
+            <Inscripcio t={t} l={l} boto />
+            {t.quadres_enllac && <a class="btt-boto btt-boto-contorn-blau" href={t.quadres_enllac} target="_blank" rel="noopener">{t9.quadres}</a>}
+          </div>
+        </div>
+        <div class="btt-col">
+          <img class="btt-foto" style={t.cartell ? 'height: auto; max-height: 560px; object-fit: contain;' : 'height: 340px;'} src={t.cartell ?? `${t9.arrel}imatges/btt-competicio-planxa.jpg`} alt={t.cartell ? `${t9.cartell}: ${t.nom}` : t9.fotoTorneig}>
+        </div>
+      </div>
+    ))}
+    <p data-buit hidden={!!primer}>{t9.capTorneig}</p>
+  </div>
+</section>
+
+<section class="btt-seccio btt-fons-blanc" id="calendari" style="padding-top: 0;">
+  <div class="btt-caixa">
+    <h2 class="btt-titol-2">{t9.calendari}</h2>
+    <div class="btt-col" style="gap: 0; border-top: 1px solid #D5E3E8;" data-llista>
+      {tots.map((t) => (
+        <div class="btt-calendari-fila" data-fins={t.ultimDia ?? ''} hidden={!futur(t)}>
+          <p class="btt-data">{t.data_inici ? dies(t.data_inici, t.data_fi, l) : <span class="btt-pendent">{t9.dataPendent}</span>}</p>
+          <div><p><Text text={t.nom} /></p><Inscripcio t={t} l={l} /></div>
+          <p class="btt-text-petit">{t.lloc}</p>
+        </div>
+      ))}
+      <p data-buit hidden={!!primer} style="padding: 14px 0;">{t9.capTorneig}</p>
+    </div>
+  </div>
+</section>

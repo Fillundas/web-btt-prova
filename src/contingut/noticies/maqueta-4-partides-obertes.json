@@ -1,0 +1,19 @@
+{
+  "titol": "Cada dijous, partides obertes a la Platja de la Paella",
+  "categoria": "partides",
+  "foto": "/imatges/btt-partides-obertes-dijous.jpg",
+  "foto_enquadrament": "centre",
+  "foto_descripcio": "Dues jugadores del club amb la pala a la mà a la Platja de la Paella",
+  "text": "Partides socials per a tothom: no cal experiència i, si no tens pala, el club te la deixa. Cal avisar amb antelació pel WhatsApp del club, al +34 613 381 061.",
+  "visible": true,
+  "es": {
+    "titol": "Cada jueves, partidas abiertas en la Platja de la Paella",
+    "text": "Partidas sociales para todo el mundo: no hace falta experiencia y, si no tienes pala, el club te la presta. Hay que avisar con antelación por el WhatsApp del club, al +34 613 381 061.",
+    "foto_descripcio": "Dos jugadoras del club con la pala en la mano en la Platja de la Paella"
+  },
+  "en": {
+    "titol": "Every Thursday, open games at Platja de la Paella",
+    "text": "Social games for everyone: no experience needed and, if you don't have a racket, the club will lend you one. Let us know in advance on the club's WhatsApp, +34 613 381 061.",
+    "foto_descripcio": "Two club players holding their rackets at Platja de la Paella"
+  }
+}

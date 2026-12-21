@@ -1,0 +1,8 @@
+/* Estils afegits per a les parts que s'editen des del panell. El disseny és a estils.css. */
+[hidden] { display: none !important; }
+.btt-paragrafs { white-space: pre-line; }
+.btt-agenda-torneig { display: contents; }
+.btt-agenda-torneig .btt-agenda-linia { display: none; }
+.btt-agenda-torneig:not([hidden]) ~ .btt-agenda-torneig .btt-agenda-linia { display: block; }
+.btt-farciment { display: none; }
+@media (min-width: 1025px) { .btt-farciment { display: block; } }

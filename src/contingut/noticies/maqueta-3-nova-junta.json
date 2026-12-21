@@ -1,0 +1,19 @@
+{
+  "titol": "Nova Junta Directiva",
+  "categoria": "club",
+  "foto": "/imatges/btt-noticia-nova-junta.jpg",
+  "foto_enquadrament": "centre",
+  "foto_descripcio": "Il·lustració d'una papereta entrant en una urna",
+  "text": "El 13 de novembre, la Junta Directiva del club va presentar la dimissió. [CONFIRMAR: any i composició de la nova Junta]",
+  "visible": true,
+  "es": {
+    "titol": "Nueva Junta Directiva",
+    "text": "El 13 de noviembre, la Junta Directiva del club presentó su dimisión. [CONFIRMAR: año y composición de la nueva Junta]",
+    "foto_descripcio": "Ilustración de una papeleta entrando en una urna"
+  },
+  "en": {
+    "titol": "New Board of Directors",
+    "text": "On 13 November, the club's Board of Directors resigned. [CONFIRM: year and members of the new board]",
+    "foto_descripcio": "Illustration of a ballot paper going into a ballot box"
+  }
+}

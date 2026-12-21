@@ -1,0 +1,233 @@
+/* ---------- Fuentes autoalojadas ---------- */
+@font-face { font-family: "BTT Titols"; src: url("fuentes/barlow-condensed-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Roboto"; src: url("fuentes/roboto-300.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Roboto"; src: url("fuentes/roboto-300-italic.woff2") format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "Roboto"; src: url("fuentes/roboto-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+/* ---------- Base (en Elementor: cada valor va dentro del widget) ---------- */
+.btt-pagina { margin: 0; font-family: "Roboto", Arial, sans-serif; font-weight: 300; font-size: 17px; line-height: 1.6; color: #2E4A57; background: #FFFFFF; }
+.btt-pagina * { box-sizing: border-box; }
+.btt-pagina a { color: inherit; }
+.btt-pagina strong, .btt-pagina b, .btt-pagina th { font-weight: 700; }
+.btt-pagina h1, .btt-pagina h2, .btt-pagina h3, .btt-pagina p { margin: 0; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* Foco visible al navegar con teclado (en Elementor lo da el tema) */
+.btt-pagina a:focus-visible, .btt-pagina summary:focus-visible { outline: 3px solid #C1142B; outline-offset: 3px; }
+.btt-fons-blau a:focus-visible, .btt-hero a:focus-visible { outline-color: #F7E01F; }
+
+/* ---------- Contenedores ---------- */
+.btt-seccio { width: 100%; padding: 56px 20px; }
+.btt-caixa { width: 100%; max-width: 1140px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+.btt-fila { display: flex; flex-direction: column; gap: 16px; }
+.btt-col { display: flex; flex-direction: column; gap: 12px; }
+/* Tarjeta = línea de pista: sin fondo ni radio, solo un borde superior azul */
+.btt-targeta { display: flex; flex-direction: column; gap: 10px; padding: 20px 0 0; border-top: 3px solid #06455F; }
+.btt-targeta-blanca { color: #2E4A57; }
+/* Bloque destacado (uno por pantalla como mucho): fondo + borde superior rojo */
+.btt-destacat { background: #E8F1F4; padding: 28px; border-top: 6px solid #C1142B; }
+.btt-fons-blau .btt-destacat { background: #FFFFFF; }
+
+/* Fondos de sección */
+.btt-fons-blanc { background: #FFFFFF; }
+.btt-fons-clar { background: #E8F1F4; }
+.btt-fons-blau { background: #06455F; color: #FFFFFF; }
+
+/* ---------- Tipografía ---------- */
+.btt-titol-1 { font-family: "BTT Titols", "Arial Narrow", sans-serif; font-weight: 700; font-size: 46px; line-height: 0.98; text-transform: uppercase; color: #FFFFFF; }
+.btt-titol-2 { font-family: "BTT Titols", "Arial Narrow", sans-serif; font-weight: 700; font-size: 36px; line-height: 1; text-transform: uppercase; color: #06455F; }
+.btt-titol-3 { font-family: "BTT Titols", "Arial Narrow", sans-serif; font-weight: 700; font-size: 24px; line-height: 1.15; color: #06455F; }
+.btt-xifra { font-family: "BTT Titols", "Arial Narrow", sans-serif; font-weight: 700; font-size: 40px; line-height: 1; color: #06455F; }
+.btt-numero-pas { font-family: "BTT Titols", "Arial Narrow", sans-serif; font-weight: 700; font-size: 48px; line-height: 1; color: #C1142B; }
+.btt-avantitol { font-family: "Roboto", Arial, sans-serif; font-weight: 700; font-size: 16px; color: #F7E01F; }
+.btt-meta { font-weight: 700; font-size: 15px; color: #C1142B; }
+.btt-text-gran { font-size: 19px; line-height: 1.5; }
+.btt-text-petit { font-size: 15px; }
+.btt-lema { font-style: italic; font-weight: 300; font-size: 18px; color: #F7E01F; }
+.btt-blanc { color: #FFFFFF; }
+
+/* Marcadores de contenido pendiente */
+.btt-pendent { color: #8A6D00; background: #FFF8C7; padding: 0 4px; border-radius: 3px; font-size: 0.9em; }
+.btt-fons-blau .btt-pendent { color: #06455F; }
+
+/* ---------- Botones (widget Botón) ---------- */
+.btt-botons { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.btt-boto { display: inline-block; white-space: nowrap; font-family: "Roboto", Arial, sans-serif; font-weight: 700; font-size: 16px; line-height: 1; text-decoration: none; padding: 16px 28px; border-radius: 0; border: 2px solid transparent; }
+.btt-boto-principal { background: #C1142B; color: #FFFFFF !important; border-color: #C1142B; }
+.btt-boto-principal:hover { background: #8F0F20; border-color: #8F0F20; }
+.btt-boto-contorn-blanc { background: transparent; color: #FFFFFF !important; border-color: #FFFFFF; }
+.btt-boto-contorn-blanc:hover { background: #FFFFFF; color: #06455F !important; }
+.btt-boto-blau { background: #06455F; color: #FFFFFF !important; border-color: #06455F; }
+.btt-boto-blau:hover { background: #04334A; border-color: #04334A; }
+.btt-boto-contorn-blau { background: transparent; color: #06455F !important; border-color: #06455F; padding: 10px 20px; font-size: 15px; }
+.btt-boto-contorn-blau:hover { background: #06455F; color: #FFFFFF !important; }
+
+/* Enlace de texto (widget Título o Editor de texto con enlace) */
+.btt-enllac { font-weight: 700; color: #06455F; text-decoration: none; border-bottom: 2px solid #F7E01F; }
+.btt-fons-blau .btt-enllac { color: #FFFFFF; }
+
+/* Divisor corto (widget Divisor: ancho 40 px, grosor 4 px) */
+.btt-divisor { width: 40px; height: 4px; border: 0; margin: 0; background: #C1142B; }
+
+/* Foto (widget Imagen con alto fijo y ajuste «cubrir») */
+.btt-foto { display: block; width: 100%; object-fit: cover; }
+
+/* ---------- Cabecera (SOLO VISTA PREVIA: es la cabecera de Astra) ---------- */
+.btt-capcalera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 12px 20px; background: #FFFFFF; border-bottom: 1px solid #E1EBEF; }
+.btt-marca { flex: 1 1 auto; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.btt-nom-club { font-family: "BTT Titols", "Arial Narrow", sans-serif; font-weight: 700; font-size: 17px; line-height: 1.05; color: #06455F; text-transform: uppercase; }
+/* Móvil y tableta: logo + idiomas + botón de menú; la lista se abre debajo (menu.js).
+   Sin JavaScript, la lista se ve siempre abierta. La clase btt-js la pone un script en <head>. */
+.btt-boto-menu { order: 3; display: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; background: transparent; border: 2px solid #06455F; color: #06455F; cursor: pointer; }
+.btt-js .btt-boto-menu { display: flex; }
+.btt-boto-menu svg { width: 22px; height: 22px; }
+.btt-icona-tancar, .btt-menu-obert .btt-icona-obrir { display: none; }
+.btt-menu-obert .btt-icona-tancar { display: block; }
+@media (max-width: 1024px) { .btt-js .btt-menu-obert .btt-menu-panell { display: flex; } }
+.btt-menu-panell { order: 4; width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding-bottom: 12px; }
+.btt-js .btt-menu-panell { display: none; }
+.btt-menu { align-self: stretch; display: flex; flex-direction: column; font-weight: 700; font-size: 18px; }
+.btt-menu a { text-decoration: none; color: #06455F; padding: 14px 0; border-bottom: 1px solid #E1EBEF; }
+.btt-menu a.btt-actiu { color: #C1142B; }
+.btt-capcalera .btt-boto { padding: 10px 18px; font-size: 14px; }
+/* Texto solo para lectores de pantalla */
+.btt-ocult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Selector de idioma: en móvil va en la segunda fila, a la derecha del menú */
+.btt-idiomes { order: 2; flex: 0 0 auto; display: flex; gap: 12px; font-weight: 700; font-size: 14px; }
+.btt-idiomes a { text-decoration: none; color: #4A6672; padding: 4px 0; border-bottom: 2px solid transparent; }
+.btt-idiomes a:hover { color: #06455F; }
+.btt-idiomes a[aria-current] { color: #06455F; border-bottom-color: #F7E01F; }
+
+/* ---------- Botón flotante de WhatsApp (todas las páginas) ---------- */
+.btt-whatsapp { position: fixed; right: 16px; bottom: 16px; z-index: 50; width: 56px; height: 56px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; }
+.btt-whatsapp:hover { background: #1DA851; }
+.btt-whatsapp svg { width: 30px; height: 30px; fill: #FFFFFF; }
+
+/* ---------- Cuotas (tabla) ---------- */
+.btt-quotes { width: 100%; border-collapse: collapse; font-size: 16px; }
+.btt-quotes caption { text-align: left; font-weight: 700; color: #06455F; padding-bottom: 8px; }
+.btt-quotes th, .btt-quotes td { text-align: left; padding: 10px 0; border-bottom: 1px solid #C9DCE3; }
+.btt-quotes thead th { color: #06455F; border-bottom: 2px solid #06455F; }
+.btt-quotes th + th, .btt-quotes td + td { text-align: right; padding-left: 12px; }
+
+/* ---------- BTTools: módulos (3 + 2 en escritorio) ---------- */
+.btt-fila-moduls { gap: 28px; }
+
+/* ---------- Hero (Inici) ---------- */
+/* En Elementor: Fondo > Clásico (imagen, posición centro, tamaño «cubrir»)
+   + Superposición de fondo > Degradado (azul 90 % → 65 % → 30 %, ángulo 90°) */
+.btt-hero { background: linear-gradient(90deg, rgba(6, 69, 95, 0.9) 0%, rgba(6, 69, 95, 0.65) 60%, rgba(6, 69, 95, 0.3) 100%), #06455F url("imatges/btt-hero-partida-platja-paella.jpg") center / cover no-repeat; min-height: 82vh; display: flex; align-items: center; padding: 72px 20px; }
+.btt-hero .btt-caixa { gap: 20px; }
+.btt-hero-text { max-width: 640px; display: flex; flex-direction: column; gap: 20px; }
+/* Solo móvil: el bloque de bienvenida va centrado y los dos botones con el mismo ancho */
+@media (max-width: 767px) {
+  .btt-hero-text { text-align: center; align-items: center; }
+  .btt-hero .btt-botons { align-items: stretch; width: 100%; max-width: 320px; }
+}
+
+/* ---------- Cabecera de página interior (franja azul con título) ---------- */
+.btt-cap-pagina { padding: 48px 20px; }
+.btt-cap-pagina .btt-caixa { gap: 14px; }
+.btt-cap-pagina .btt-text-gran { max-width: 620px; }
+
+/* ---------- Franja de dades ---------- */
+.btt-franja { padding: 40px 20px; }
+.btt-dada { display: flex; flex-direction: column; gap: 6px; padding: 4px 0 4px 16px; border-left: 4px solid #F7E01F; }
+
+/* ---------- Listas y agenda ---------- */
+.btt-agenda-linia { border: 0; border-top: 1px solid #D5E3E8; margin: 4px 0; }
+.btt-llista-enllacos { list-style: none; margin: 0; padding: 0; }
+.btt-llista-enllacos li { border-bottom: 1px solid rgba(255, 255, 255, 0.25); }
+.btt-llista-enllacos a { display: block; padding: 14px 0; color: #FFFFFF; text-decoration: none; font-weight: 700; }
+.btt-llista-clara li { border-bottom: 1px solid #D5E3E8; }
+.btt-llista-clara a { color: #06455F; }
+/* Calendario (widget Lista de iconos o filas con Editor de texto) */
+.btt-calendari-fila { display: flex; flex-direction: column; gap: 2px; padding: 14px 0; border-bottom: 1px solid #D5E3E8; }
+.btt-data { font-weight: 700; color: #06455F; }
+/* Subnavegación de la página (widget Botón × n, enlazan a widgets «Ancla de menú») */
+.btt-subnav { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+
+/* ---------- Actualitat ---------- */
+.btt-noticia-titol { font-family: "BTT Titols", "Arial Narrow", sans-serif; font-weight: 700; font-size: 22px; line-height: 1.15; color: #06455F; text-decoration: none; }
+.btt-noticia-titol-gran { font-size: 28px; }
+
+
+/* ---------- Preguntes freqüents (widget Acordeón) ---------- */
+.btt-acordio { background: #FFFFFF; border-left: 3px solid #06455F; }
+.btt-acordio summary { padding: 18px 20px; font-weight: 700; color: #06455F; cursor: pointer; }
+.btt-acordio p { padding: 0 20px 18px; }
+
+/* ---------- Xarxes i patrocinadors ---------- */
+.btt-xarxes { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.btt-logos { display: flex; flex-direction: row; flex-wrap: wrap; gap: 12px; }
+.btt-logo-caixa { flex: 1 1 140px; min-height: 84px; padding: 12px; border: 1px solid #D5E3E8; background: #FFFFFF; display: flex; align-items: center; justify-content: center; }
+/* Logo dentro de su caja (widget Imagen: alto máx. 56 px, ajuste «contener») */
+.btt-logo-img { display: block; max-width: 100%; max-height: 56px; object-fit: contain; }
+.btt-grup-titol { font-weight: 700; font-size: 16px; color: #4A6672; }
+
+/* ---------- Peu ---------- */
+.btt-peu { padding: 48px 20px 28px; }
+.btt-peu a { color: #FFFFFF; text-decoration: none; }
+.btt-peu-titol { font-weight: 700; font-size: 16px; color: #F7E01F; }
+.btt-peu-baix { font-size: 13px; color: #CFE0E6; border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 18px; }
+
+/* =========================================================
+   TABLETA (≥ 768 px) — punto de corte "Tableta" de Elementor
+   ========================================================= */
+@media (min-width: 768px) {
+  .btt-seccio { padding: 72px 32px; }
+  .btt-cap-pagina { padding: 64px 32px; }
+  .btt-titol-1 { font-size: 60px; }
+  .btt-titol-2 { font-size: 44px; }
+  .btt-botons { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .btt-fila-3 { flex-direction: row; flex-wrap: wrap; }
+  .btt-fila-3 > * { flex: 1 1 calc(50% - 16px); }
+  .btt-fila-moduls { flex-direction: row; flex-wrap: wrap; }
+  .btt-fila-moduls > * { flex: 1 1 calc(50% - 14px); }
+  .btt-franja .btt-fila { flex-direction: row; flex-wrap: wrap; gap: 24px; }
+  .btt-franja .btt-dada { flex: 1 1 calc(50% - 24px); }
+  .btt-calendari-fila { flex-direction: row; gap: 24px; }
+  .btt-calendari-fila > :first-child { flex: 0 0 140px; }
+  .btt-calendari-fila > :nth-child(2) { flex: 1 1 0; }
+  .btt-calendari-fila > :last-child { flex: 0 0 200px; }
+  .btt-capcalera { padding: 14px 32px; }
+  .btt-peu { padding: 56px 32px 28px; }
+}
+
+/* =========================================================
+   ESCRITORIO (≥ 1025 px) — Elementor considera escritorio a partir de 1025 px
+   ========================================================= */
+@media (min-width: 1025px) {
+  .btt-titol-1 { font-size: 76px; }
+  .btt-titol-2 { font-size: 52px; }
+  .btt-cap-pagina { padding: 88px 32px; }
+  /* Escritorio: el panel desaparece como caja y el menú vuelve a ser una fila */
+  .btt-marca { flex: 0 0 auto; }
+  .btt-boto-menu, .btt-js .btt-boto-menu { display: none; }
+  .btt-menu-panell, .btt-js .btt-menu-panell { display: contents; }
+  .btt-menu { order: 1; align-self: auto; flex-direction: row; gap: 28px; font-size: 15px; }
+  .btt-menu a { padding: 4px 0; border-bottom: 2px solid transparent; }
+  .btt-menu a:hover, .btt-menu a.btt-actiu { color: #06455F; border-bottom-color: #C1142B; }
+  .btt-idiomes { order: 2; }
+  .btt-menu-panell .btt-boto { order: 3; }
+  .btt-fila-moduls { flex-direction: row; flex-wrap: wrap; gap: 36px 24px; }
+  .btt-fila-moduls > * { flex: 0 1 calc(33.333% - 16px); }
+  .btt-fila-3 > * { flex: 1 1 0; }
+  .btt-fila-3 { flex-wrap: nowrap; gap: 20px; }
+  .btt-franja .btt-fila { flex-wrap: nowrap; }
+  .btt-franja .btt-dada { flex: 1 1 0; }
+  /* Dos mitades (imagen | texto). «Invertit» = dirección fila invertida en Elementor */
+  .btt-fila-meitats { flex-direction: row; align-items: center; gap: 56px; }
+  .btt-fila-meitats > * { flex: 1 1 0; }
+  .btt-fila-meitats.btt-invertit { flex-direction: row-reverse; }
+  .btt-fila-competicio { flex-direction: row-reverse; align-items: center; gap: 56px; }
+  .btt-fila-competicio > .btt-targeta { flex: 0 0 56%; padding: 36px; }
+  .btt-fila-competicio > .btt-col { flex: 1 1 0; }
+  .btt-fila-actualitat { flex-direction: row; gap: 24px; }
+  .btt-fila-actualitat > .btt-col:first-child { flex: 0 0 62%; }
+  .btt-fila-actualitat > .btt-col:last-child { flex: 1 1 0; }
+  .btt-fila-capcalera { flex-direction: row; justify-content: space-between; align-items: flex-end; }
+  .btt-fila-crida { flex-direction: row; justify-content: space-between; align-items: center; gap: 40px; }
+  .btt-fila-peu { flex-direction: row; gap: 40px; }
+  .btt-fila-peu > * { flex: 1 1 0; }
+  .btt-fila-peu > *:first-child { flex: 1.4 1 0; }
+}

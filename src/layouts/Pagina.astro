@@ -1,0 +1,54 @@
+---
+// Capçalera, menú i peu comuns a totes les pàgines
+import { T, type Idioma } from '../lib/idioma';
+import PeuCa from '../components/Peu_ca.astro';
+import PeuEs from '../components/Peu_es.astro';
+import PeuEn from '../components/Peu_en.astro';
+interface Props { l: Idioma; pagina: string; titol: string }
+const { l, pagina, titol } = Astro.props;
+const t = T[l];
+const Peu = { ca: PeuCa, es: PeuEs, en: PeuEn }[l];
+const idiomes = [['ca', 'Català', ''], ['es', 'Español', 'es/'], ['en', 'English', 'en/']];
+---
+<!doctype html>
+<html lang={l}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Versió de prova: que Google no la indexi. Cal treure aquesta línia en publicar la web definitiva. -->
+<meta name="robots" content="noindex, nofollow">
+<title>{titol}</title>
+<link rel="stylesheet" href={t.arrel + 'estils.css'}>
+<link rel="stylesheet" href={t.arrel + 'contingut.css'}>
+<script is:inline>document.documentElement.classList.add("btt-js");</script>
+<script is:inline src={t.arrel + 'menu.js'} defer></script>
+<script is:inline src={t.arrel + 'torneigs.js'} defer></script>
+</head>
+<body class="btt-pagina">
+<header class="btt-capcalera">
+  <a class="btt-marca" href="index.html">
+    <img src={t.arrel + 'imatges/logos/btt-logo-blau.png'} alt={t.logoAlt} width="48" height="48">
+    <span class="btt-nom-club">Beach Tennis<br>Torredembarra</span>
+  </a>
+  <nav class="btt-idiomes" aria-label={t.idioma}>
+    {idiomes.map(([codi, nom, dir]) => (
+      <a href={codi === l ? `${pagina}.html` : `${t.arrel}${dir}${pagina}.html`} lang={codi} hreflang={codi} aria-current={codi === l ? 'true' : undefined} aria-label={nom}>{codi.toUpperCase()}</a>
+    ))}
+  </nav>
+  <button class="btt-boto-menu" type="button" aria-expanded="false" aria-controls="btt-menu-panell">
+    <span class="btt-ocult">{t.menuBoto}</span>
+    <svg class="btt-icona-obrir" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><svg class="btt-icona-tancar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>
+  </button>
+  <div class="btt-menu-panell" id="btt-menu-panell">
+    <nav class="btt-menu" aria-label={t.menuNav}>
+      {Object.entries(t.menu).map(([p, nom]) => (
+        <a class={p === pagina ? 'btt-actiu' : undefined} aria-current={p === pagina ? 'page' : undefined} href={`${p}.html`}>{nom}</a>
+      ))}
+    </nav>
+    <a class="btt-boto btt-boto-contorn-blau" href="comenca.html#fes-te-soci">{t.soci}</a>
+  </div>
+</header>
+<slot />
+<Peu />
+</body>
+</html>

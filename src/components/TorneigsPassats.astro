@@ -1,0 +1,21 @@
+---
+import { avui, torneigs } from '../lib/dades';
+import { T, dies } from '../lib/idioma';
+import Text from './Text.astro';
+const { l } = Astro.props;
+const t9 = T[l as keyof typeof T];
+const tots = (await torneigs(l)).filter((t) => t.ultimDia).reverse();
+const hoy = avui();
+---
+<div data-passats hidden={!tots.some((t) => t.ultimDia! < hoy)}>
+  <h3 class="btt-titol-3" style="margin-bottom: 12px;">{t9.passats}</h3>
+  <div class="btt-col" style="gap: 0; border-top: 1px solid #D5E3E8;">
+    {tots.map((t) => (
+      <div class="btt-calendari-fila" data-despres={t.ultimDia} hidden={t.ultimDia! >= hoy}>
+        <p class="btt-data">{dies(t.data_inici!, t.data_fi, l)}</p>
+        <p><Text text={t.nom} />{t.categories && <span class="btt-text-petit"><br>{t.categories}</span>}</p>
+        <p class="btt-text-petit">{t.resultats_enllac && <a class="btt-enllac" href={t.resultats_enllac} target="_blank" rel="noopener">{t9.resultats}</a>}</p>
+      </div>
+    ))}
+  </div>
+</div>
