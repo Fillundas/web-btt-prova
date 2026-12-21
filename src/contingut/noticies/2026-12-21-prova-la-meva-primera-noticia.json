@@ -1,0 +1,10 @@
+{
+  "titol": "[PROVA] La meva primera notícia",
+  "data": "2026-12-21",
+  "categoria": "club",
+  "foto": "/imatges/btt-campionat-espanya.jpg",
+  "foto_enquadrament": "centre",
+  "foto_descripcio": "Jugadors del club a la Platja de la Paella",
+  "text": "Aquesta és una notícia de prova per comprovar que la Junta pot publicar des del panell, sense tocar el codi.\n\nSi la veus a la web, tot funciona. Som-hi Torre!",
+  "visible": true
+}
