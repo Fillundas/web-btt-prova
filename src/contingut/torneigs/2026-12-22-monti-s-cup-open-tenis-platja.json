@@ -1,0 +1,22 @@
+{
+  "nom": "Monti's Cup Open Tenis Platja",
+  "tipus": "federat",
+  "data_inici": "2026-09-12",
+  "data_fi": "2026-09-13",
+  "lloc": "Platja de la Paella",
+  "categories": "Absolut masculí i femení, mixt",
+  "cartell": "/imatges/cartell-monti-s-cup.jpg",
+  "inscripcio_enllac": "https://portal.fctennis.cat/app/torneos/mensual/4299/",
+  "inscripcio_fins": "2026-09-08",
+  "quadres_enllac": "https://portal.fctennis.cat/app/torneos/mensual/4299/",
+  "resultats_enllac": "https://portal.fctennis.cat/app/torneos/mensual/4299/",
+  "visible": true,
+  "es": {
+    "nom": "Monti's Cup Open Tenis Playa",
+    "categories": "Absoluto masculino y femenino, mixto"
+  },
+  "en": {
+    "nom": "Monti's Cup Open Beach Tennis",
+    "categories": "Men's and women's open, mixed doubles"
+  }
+}
