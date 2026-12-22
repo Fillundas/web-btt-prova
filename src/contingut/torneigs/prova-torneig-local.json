@@ -1,10 +1,15 @@
 {
-  "nom": "[PROVA] Torneig local del club",
+  "nom": "[PROVA] Birraxpress",
   "tipus": "local",
-  "data_inici": "2027-03-20",
   "lloc": "Platja de la Paella",
   "categories": "Dobles mixt",
-  "inscripcio_enllac": "https://forms.google.com/",
-  "inscripcio_fins": "2027-03-15",
-  "visible": true
+  "visible": true,
+  "es": {
+    "nom": "[PRUEBA] Birraxpress",
+    "categories": "Dobles mixto"
+  },
+  "en": {
+    "nom": "Birraxpress",
+    "categories": "Mixed doubles"
+  }
 }
