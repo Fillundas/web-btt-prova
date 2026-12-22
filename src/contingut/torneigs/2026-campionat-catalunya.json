@@ -1,13 +1,10 @@
 {
   "nom": "[PROVA] Open Setmana Santa Tennis Platja",
   "tipus": "federat",
-  "data_inici": "2027-03-27",
-  "data_fi": "2027-03-28",
   "lloc": "Platja de la Paella",
   "categories": "Dobles absolut masculí i femení, dobles mixt",
   "cartell": "/imatges/cartell-open-setmana-santa-2026-beach-tennis-torredembarra.png",
   "inscripcio_enllac": "https://portal.fctennis.cat/app/torneos/mensual/4284/",
-  "inscripcio_fins": "2027-03-23",
   "quadres_enllac": "https://portal.fctennis.cat/app/torneos/mensual/4284/",
   "resultats_enllac": "https://portal.fctennis.cat/app/torneos/mensual/4284/",
   "visible": true,
