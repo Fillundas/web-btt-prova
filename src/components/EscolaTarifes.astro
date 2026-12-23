@@ -35,7 +35,7 @@ const tarifes = [['no', T.noSoci], ['si', T.soci]] as const;
     <h2 class="btt-titol-2">{T.titol}</h2>
     <p class="btt-text-petit">{T.temporada} {d.temporada}</p>
     <div class="btt-tarifa-selector" data-selector hidden>
-      <span class="btt-meta">{T.tria}</span>
+      <span class="btt-tarifa-tria">{T.tria}</span>
       <div class="btt-pestanyes-botons" role="group">
         {tarifes.map(([k, nom], i) => <button type="button" data-tria={k} aria-pressed={i === 0 ? 'true' : 'false'}>{nom}</button>)}
       </div>
@@ -66,7 +66,7 @@ const tarifes = [['no', T.noSoci], ['si', T.soci]] as const;
         })}
       </div>
     ))}
-    <div class="btt-destacat btt-escola-inscripcio">
+    <div class="btt-escola-inscripcio">
       <div class="btt-col">
         <h3 class="btt-titol-3">{T.insTitol}</h3>
         <p>{T.insTxt}</p>
