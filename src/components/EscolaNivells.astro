@@ -1,0 +1,74 @@
+---
+// Nivells de l'Escola, agrupats per entrenadors i tarifes. Textos fixos en tres idiomes.
+import type { Idioma } from '../lib/idioma';
+const { l } = Astro.props as { l: Idioma };
+import { T as TI } from '../lib/idioma';
+const arrel = TI[l].arrel;
+const T = {
+  ca: {
+    titol: 'Classes per a tots els nivells',
+    g1: 'Júnior i Iniciació/Mitjà', g1nota: 'Mateix equip d\'entrenadors i mateixes tarifes.',
+    junior: 'BTT Júnior', juniorTxt: 'Grup per a nens i nenes fins a 14 anys.',
+    inici: 'Iniciació / Mitjà', iniciTxt: 'Per a qui comença i per a qui ja juga i vol millorar la tècnica.',
+    g2: 'Avançat', g2nota: 'Entrenadors i tarifes propis.',
+    avancat: 'Avançat', avancatTxt: 'Per a jugadors/es amb experiència, que normalment competeixen a nivell autonòmic o estatal.',
+    horari: 'Horaris a convenir amb els entrenadors, segons la disponibilitat.', tarifes: 'Veure tarifes →', edat: 'Fins a 14 anys', altj: 'Un entrenador explica una jugada a tres jugadors a la sorra', alti: 'Grup de jugadors i jugadores del club saludant a la Platja de la Paella', alta: 'Jugador del club es llança per tornar la pilota a la Platja de la Paella',
+  },
+  es: {
+    titol: 'Clases para todos los niveles',
+    g1: 'Júnior e Iniciación/Medio', g1nota: 'Mismo equipo de entrenadores y mismas tarifas.',
+    junior: 'BTT Júnior', juniorTxt: 'Grupo para niños y niñas de hasta 14 años.',
+    inici: 'Iniciación / Medio', iniciTxt: 'Para quien empieza y para quien ya juega y quiere mejorar la técnica.',
+    g2: 'Avanzado', g2nota: 'Entrenadores y tarifas propios.',
+    avancat: 'Avanzado', avancatTxt: 'Para jugadores/as con experiencia, que normalmente compiten a nivel autonómico o estatal.',
+    horari: 'Horarios a convenir con los entrenadores, según disponibilidad.', tarifes: 'Ver tarifas →', edat: 'Hasta 14 años', altj: 'Un entrenador explica una jugada a tres jugadores en la arena', alti: 'Grupo de jugadores y jugadoras del club saludando en la Platja de la Paella', alta: 'Jugador del club se lanza para devolver la pelota en la Platja de la Paella',
+  },
+  en: {
+    titol: 'Classes for every level',
+    g1: 'Junior and Beginner/Intermediate', g1nota: 'Same coaching team and same prices.',
+    junior: 'BTT Junior', juniorTxt: 'Group for boys and girls up to 14 years old.',
+    inici: 'Beginner / Intermediate', iniciTxt: 'For those starting out and for players who want to improve their technique.',
+    g2: 'Advanced', g2nota: 'Its own coaches and prices.',
+    avancat: 'Advanced', avancatTxt: 'For experienced players, usually competing at regional or national level.',
+    horari: 'Schedules agreed with the coaches, depending on availability.', tarifes: 'See prices →', edat: 'Up to 14 years old', altj: 'A coach explains a play to three players on the sand', alti: 'Group of club players waving at Platja de la Paella', alta: 'Club player diving to return the ball at Platja de la Paella',
+  },
+}[l];
+---
+<section class="btt-seccio btt-fons-clar">
+  <div class="btt-caixa">
+    <h2 class="btt-titol-2">{T.titol}</h2>
+    <div class="btt-nivells">
+      <div class="btt-nivells-grup">
+        <div class="btt-nivells-targetes">
+          <a class="btt-nivell" href="#tarifes-inicial">
+            <img src={arrel + 'imatges/btt-escola-explicacio-a-la-sorra.jpg'} alt={T.altj}>
+            <span class="btt-nivell-cos">
+              <span class="btt-nivell-xip">{T.edat}</span>
+              <span class="btt-nivell-nom">{T.junior}</span>
+              <span>{T.juniorTxt}</span>
+            </span>
+          </a>
+          <a class="btt-nivell" href="#tarifes-inicial">
+            <img src={arrel + 'imatges/btt-comenca-benvinguda.jpg'} alt={T.alti}>
+            <span class="btt-nivell-cos">
+              <span class="btt-nivell-nom">{T.inici}</span>
+              <span>{T.iniciTxt}</span>
+            </span>
+          </a>
+        </div>
+      </div>
+      <div class="btt-nivells-grup btt-nivells-grup-sol">
+        <div class="btt-nivells-targetes">
+          <a class="btt-nivell" href="#tarifes-avancat">
+            <img src={arrel + 'imatges/btt-competicio-planxa.jpg'} alt={T.alta}>
+            <span class="btt-nivell-cos">
+              <span class="btt-nivell-nom">{T.avancat}</span>
+              <span>{T.avancatTxt}</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <p class="btt-text-petit" style="margin-top: 24px;">{T.horari}</p>
+  </div>
+</section>

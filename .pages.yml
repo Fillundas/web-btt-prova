@@ -104,3 +104,72 @@ content:
         fields:
           - { name: nom, label: Nom en anglès, type: string }
           - { name: categories, label: Categories en anglès, type: string }
+
+  - name: escola
+    label: Escola · Tarifes
+    type: file
+    path: src/contingut/escola-tarifes.json
+    format: json
+    fields:
+      - { name: temporada, label: Temporada, type: string, required: true, description: "Per exemple 2026/2027" }
+      - { name: inscripcio_enllac, label: "Enllaç del formulari d'inscripció", type: string, description: "Enllaç del Google Forms. Si es deixa buit, el botó surt desactivat amb «Properament»." }
+      - name: inicial
+        label: Júnior i Iniciació/Mitjà
+        type: object
+        fields:
+          - name: no_socis
+            label: No socis
+            type: object
+            list:
+              min: 1
+              max: 6
+              collapsible:
+                collapsed: false
+                summary: "{persones} pers. · {hora} € · pack {pack} €"
+            fields:
+              - { name: persones, label: Persones, type: number, required: true, options: { min: 1 } }
+              - { name: hora, label: "Preu 1 hora (per persona, €)", type: number, options: { min: 0 } }
+              - { name: pack, label: "Preu per classe dins el pack de 4 (per persona, €)", type: number, options: { min: 0 } }
+          - name: socis
+            label: Socis i júnior
+            type: object
+            list:
+              min: 1
+              max: 6
+              collapsible:
+                collapsed: false
+                summary: "{persones} pers. · {hora} € · pack {pack} €"
+            fields:
+              - { name: persones, label: Persones, type: number, required: true, options: { min: 1 } }
+              - { name: hora, label: "Preu 1 hora (per persona, €)", type: number, options: { min: 0 } }
+              - { name: pack, label: "Preu per classe dins el pack de 4 (per persona, €)", type: number, options: { min: 0 } }
+      - name: avancat
+        label: Avançat
+        type: object
+        fields:
+          - name: no_socis
+            label: No socis
+            type: object
+            list:
+              min: 1
+              max: 6
+              collapsible:
+                collapsed: false
+                summary: "{persones} pers. · {hora} € · pack {pack} €"
+            fields:
+              - { name: persones, label: Persones, type: number, required: true, options: { min: 1 } }
+              - { name: hora, label: "Preu 1 hora (per persona, €)", type: number, options: { min: 0 } }
+              - { name: pack, label: "Preu per classe dins el pack de 4 (per persona, €)", type: number, options: { min: 0 } }
+          - name: socis
+            label: Socis
+            type: object
+            list:
+              min: 1
+              max: 6
+              collapsible:
+                collapsed: false
+                summary: "{persones} pers. · {hora} € · pack {pack} €"
+            fields:
+              - { name: persones, label: Persones, type: number, required: true, options: { min: 1 } }
+              - { name: hora, label: "Preu 1 hora (per persona, €)", type: number, options: { min: 0 } }
+              - { name: pack, label: "Preu per classe dins el pack de 4 (per persona, €)", type: number, options: { min: 0 } }

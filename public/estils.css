@@ -122,6 +122,14 @@
 @media (max-width: 767px) {
   .btt-hero-text { text-align: center; align-items: center; }
   .btt-hero .btt-botons { align-items: stretch; width: 100%; max-width: 320px; }
+  /* Cabeceras de las páginas interiores: también centradas */
+  .btt-cap-pagina .btt-caixa { align-items: center; text-align: center; }
+  .btt-cap-pagina .btt-botons { align-items: stretch; width: 100%; max-width: 320px; }
+  .btt-cap-pagina .btt-escola-dades, .btt-cap-pagina .btt-subnav { justify-content: center; }
+  /* Pie de página centrado */
+  .btt-peu .btt-col { align-items: center; text-align: center; }
+  .btt-peu .btt-col img { margin: 0 auto; }
+  .btt-peu-baix { text-align: center; }
 }
 
 /* ---------- Cabecera de página interior (franja azul con título) ---------- */

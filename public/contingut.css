@@ -6,3 +6,49 @@
 .btt-agenda-torneig:not([hidden]) ~ .btt-agenda-torneig .btt-agenda-linia { display: block; }
 .btt-farciment { display: none; }
 @media (min-width: 1025px) { .btt-farciment { display: block; } }
+
+/* Escola: targetes de nivells */
+.btt-nivells { display: grid; gap: 32px; }
+@media (min-width: 1025px) { .btt-nivells { grid-template-columns: 2fr 1fr; gap: 24px; } }
+.btt-nivells-grup { background: #FFFFFF; border-top: 6px solid #06455F; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.btt-nivells-grup-sol { border-top-color: #C1142B; }
+.btt-nivells-targetes { display: grid; gap: 16px; }
+@media (min-width: 640px) { .btt-nivells-grup:not(.btt-nivells-grup-sol) .btt-nivells-targetes { grid-template-columns: 1fr 1fr; } }
+.btt-nivell { display: flex; flex-direction: column; text-decoration: none; color: #2E4A57; background: #E8F1F4; height: 100%; }
+.btt-nivell img { width: 100%; height: 170px; object-fit: cover; display: block; }
+.btt-nivell-cos { display: flex; flex-direction: column; gap: 6px; padding: 16px; }
+.btt-nivell-nom { font-family: "BTT Titols", "Arial Narrow", sans-serif; font-weight: 700; font-size: 26px; line-height: 1.1; color: #06455F; text-transform: uppercase; }
+.btt-nivell-xip { align-self: flex-start; background: #F7E01F; color: #06455F; font-weight: 700; font-size: 13px; padding: 3px 8px; }
+.btt-nivell:hover .btt-nivell-nom, .btt-nivell:focus-visible .btt-nivell-nom { text-decoration: underline; }
+
+/* Escola: dades a la capçalera */
+.btt-escola-dades { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 4px; }
+.btt-escola-dada { display: flex; align-items: center; gap: 8px; color: #FFFFFF; font-size: 15px; }
+.btt-escola-dada svg { flex: none; width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+
+/* Escola: banda de classe de prova */
+.btt-banda-meta { font-weight: 700; color: #FFFFFF; opacity: .75; font-size: 15px; }
+
+/* Escola: tarifes */
+.btt-tarifa-selector { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
+.btt-tarifa-tria { font-weight: 700; font-size: 15px; color: #06455F; }
+.btt-pestanyes-botons { display: inline-flex; border: 2px solid #06455F; }
+.btt-pestanyes-botons button { font: inherit; font-weight: 700; padding: 10px 22px; border: 0; background: #fff; color: #06455F; cursor: pointer; }
+.btt-pestanyes-botons button[aria-pressed="true"] { background: #06455F; color: #fff; }
+.btt-tarifa-avis { margin-top: 16px; background: #E8F1F4; border-left: 4px solid #06455F; padding: 10px 14px; font-size: 15px; color: #06455F; }
+.btt-tarifa-grup { margin-top: 36px; display: flex; flex-direction: column; gap: 12px; }
+.btt-tarifa-grup > [data-tarifa] { display: flex; flex-direction: column; gap: 10px; }
+.btt-tarifa-grup > [data-tarifa] + [data-tarifa] { margin-top: 16px; }
+.btt-tarifa-nom { font-weight: 700; color: #06455F; font-size: 15px; }
+[data-tarifes].btt-amb-selector .btt-tarifa-nom { display: none; }
+.btt-preus { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (min-width: 900px) { .btt-preus { grid-template-columns: repeat(4, 1fr); } }
+.btt-preu { background: #E8F1F4; border-top: 4px solid #06455F; padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+#tarifes-avancat .btt-preu { border-top-color: #C1142B; }
+.btt-preu-pers { font-weight: 700; color: #06455F; }
+.btt-preu-xifra { font-family: "BTT Titols", "Arial Narrow", sans-serif; font-weight: 700; font-size: 44px; line-height: 1; color: #06455F; margin-top: 6px; }
+.btt-preu-unitat { font-size: 13px; color: #2E4A57; }
+.btt-preu-pack { font-size: 13px; color: #2E4A57; border-top: 1px solid #C9DCE3; padding-top: 8px; margin-top: 8px; }
+.btt-escola-inscripcio { margin-top: 40px; background: #E8F1F4; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.btt-escola-inscripcio .btt-col { flex: 1 1 320px; }
+.btt-boto-desactivat { opacity: .45; cursor: not-allowed; pointer-events: none; }

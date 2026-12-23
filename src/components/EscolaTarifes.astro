@@ -1,0 +1,81 @@
+---
+// Tarifes de l'Escola en blocs visuals. Un sol selector Soci / No soci. Dades: panell (Escola · Tarifes).
+import { getEntry } from 'astro:content';
+import type { Idioma } from '../lib/idioma';
+import Text from './Text.astro';
+const { l } = Astro.props as { l: Idioma };
+const d = (await getEntry('escola', 'tarifes'))!.data;
+const T = {
+  ca: { titol: 'Tarifes', temporada: 'Classes amb entrenador/a · Temporada', g1: 'Júnior i Iniciació/Mitjà', g2: 'Avançat',
+        noSoci: 'No soci', soci: 'Soci', tria: 'Tria la teva tarifa', junior: 'Els alumnes del grup Júnior (fins a 14 anys) paguen sempre la tarifa de soci.',
+        pers: (n: number) => n === 1 ? '1 persona' : `${n} persones`, hora: 'per persona i hora',
+        pack: (p: string, t: string) => `Pack 4 classes: ${t} (${p}/classe)`, desc: (x: string) => `Amb el pack de 4 classes, ${x} menys per classe.`, pendent: '[PREU]', insTitol: 'Vols apuntar-te?', insTxt: 'Omple el formulari amb el teu nivell i la teva disponibilitat, i els entrenadors et contactaran per acordar l\'horari.', insBoto: 'Formulari d\'inscripció', aviat: 'Properament' },
+  es: { titol: 'Tarifas', temporada: 'Clases con entrenador/a · Temporada', g1: 'Júnior e Iniciación/Medio', g2: 'Avanzado',
+        noSoci: 'No socio', soci: 'Socio', tria: 'Elige tu tarifa', junior: 'Los alumnos del grupo Júnior (hasta 14 años) pagan siempre la tarifa de socio.',
+        pers: (n: number) => n === 1 ? '1 persona' : `${n} personas`, hora: 'por persona y hora',
+        pack: (p: string, t: string) => `Pack 4 clases: ${t} (${p}/clase)`, desc: (x: string) => `Con el pack de 4 clases, ${x} menos por clase.`, pendent: '[PRECIO]', insTitol: '¿Quieres apuntarte?', insTxt: 'Rellena el formulario con tu nivel y tu disponibilidad, y los entrenadores te contactarán para acordar el horario.', insBoto: 'Formulario de inscripción', aviat: 'Próximamente' },
+  en: { titol: 'Prices', temporada: 'Coached lessons · Season', g1: 'Junior and Beginner/Intermediate', g2: 'Advanced',
+        noSoci: 'Non-member', soci: 'Member', tria: 'Choose your rate', junior: 'Junior group players (up to 14) always pay the member rate.',
+        pers: (n: number) => n === 1 ? '1 person' : `${n} people`, hora: 'per person, per hour',
+        pack: (p: string, t: string) => `4-lesson pack: ${t} (${p}/lesson)`, desc: (x: string) => `With the 4-lesson pack, ${x} less per lesson.`, pendent: '[PRICE]', insTitol: 'Want to sign up?', insTxt: 'Fill in the form with your level and availability, and the coaches will contact you to agree a schedule.', insBoto: 'Sign-up form', aviat: 'Coming soon' },
+}[l];
+const eur = (n: number) => (l === 'en' ? `€${n}` : `${n} €`);
+const descompte = (files: any[]) => {
+  const v = [...new Set(files.filter((f) => f.hora != null && f.pack != null).map((f) => f.hora - f.pack))];
+  return v.length === 1 && v[0] > 0 ? eur(v[0]) : null;
+};
+const grups = [
+  { id: 'tarifes-inicial', titol: T.g1, t: d.inicial },
+  { id: 'tarifes-avancat', titol: T.g2, t: d.avancat },
+];
+const tarifes = [['no', T.noSoci], ['si', T.soci]] as const;
+---
+<section class="btt-seccio btt-fons-blanc" id="tarifes">
+  <div class="btt-caixa" data-tarifes>
+    <h2 class="btt-titol-2">{T.titol}</h2>
+    <p class="btt-text-petit">{T.temporada} {d.temporada}</p>
+    <div class="btt-tarifa-selector" data-selector hidden>
+      <span class="btt-tarifa-tria">{T.tria}</span>
+      <div class="btt-pestanyes-botons" role="group">
+        {tarifes.map(([k, nom], i) => <button type="button" data-tria={k} aria-pressed={i === 0 ? 'true' : 'false'}>{nom}</button>)}
+      </div>
+    </div>
+    <p class="btt-tarifa-avis">{T.junior}</p>
+    {grups.map((g) => (
+      <div class="btt-tarifa-grup" id={g.id}>
+        <h3 class="btt-titol-3">{g.titol}</h3>
+        {tarifes.map(([k, nom]) => {
+          const files = k === 'no' ? g.t.no_socis : g.t.socis;
+          const desc = descompte(files);
+          return (
+            <div data-tarifa={k}>
+              <p class="btt-tarifa-nom">{nom}</p>
+              <div class="btt-preus">
+                {files.map((f: any) => (
+                  <div class="btt-preu">
+                    <span class="btt-preu-pers">{T.pers(f.persones)}</span>
+                    <span class="btt-preu-xifra">{f.hora != null ? eur(f.hora) : <Text text={T.pendent} />}</span>
+                    <span class="btt-preu-unitat">{T.hora}</span>
+                    {f.pack != null && <span class="btt-preu-pack">{T.pack(eur(f.pack), eur(f.pack * 4))}</span>}
+                  </div>
+                ))}
+              </div>
+              {desc && <p class="btt-text-petit">{T.desc(desc)}</p>}
+            </div>
+          );
+        })}
+      </div>
+    ))}
+    <div class="btt-escola-inscripcio">
+      <div class="btt-col">
+        <h3 class="btt-titol-3">{T.insTitol}</h3>
+        <p>{T.insTxt}</p>
+      </div>
+      <div class="btt-botons">
+        {d.inscripcio_enllac
+          ? <a class="btt-boto btt-boto-principal" href={d.inscripcio_enllac} target="_blank" rel="noopener">{T.insBoto}</a>
+          : <span class="btt-boto btt-boto-principal btt-boto-desactivat" aria-disabled="true">{T.insBoto} · {T.aviat}</span>}
+      </div>
+    </div>
+  </div>
+</section>

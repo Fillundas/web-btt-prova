@@ -1,59 +1,40 @@
 ---
+import EscolaNivells from '../../components/EscolaNivells.astro';
+import EscolaTarifes from '../../components/EscolaTarifes.astro';
 import Pagina from '../../layouts/Pagina.astro';
 ---
-<Pagina l="en" pagina="escola" titol="School · Club Esportiu Beach Tennis Torredembarra">
+<Pagina l="en" pagina="escola" titol="Beach tennis lessons in Torredembarra · Club Esportiu Beach Tennis Torredembarra school" descripcio="Beach tennis lessons in Torredembarra for every level: BTT Junior (up to 14), Beginner/Intermediate and Advanced. Free trial lesson. Prices for members and non-members.">
 <section class="btt-seccio btt-fons-blau btt-cap-pagina">
   <div class="btt-caixa">
-    <h1 class="btt-titol-1">Beach tennis school</h1>
-    <p class="btt-text-gran btt-blanc">Learn, refine your technique and enjoy playing beach tennis, for members and non-members.</p>
+    <h1 class="btt-titol-1">Beach tennis lessons in Torredembarra</h1>
+    <p class="btt-text-gran btt-blanc">The club's school at Platja de la Paella, for every level.</p>
+    <div class="btt-escola-dades"><div class="btt-escola-dada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg><span>Weekdays or weekends</span></div><div class="btt-escola-dada"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5.5"/></svg><span>Private, pairs or groups</span></div><div class="btt-escola-dada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><span>For members and non-members</span></div></div>
+    <div class="btt-botons" style="margin-top: 8px;">
+      <a class="btt-boto btt-boto-principal" href="https://wa.me/34613381061?text=Hi%21%20I%20found%20you%20on%20the%20club%27s%20website%20and%20would%20like%20to%20book%20the%20school%27s%20free%20trial%20lesson.">Book your free trial lesson</a>
+      <a class="btt-boto btt-boto-contorn-blanc" href="#tarifes">See prices</a>
+    </div>
   </div>
 </section>
 
-<section class="btt-seccio btt-fons-blanc">
+
+<EscolaNivells l="en" />
+
+<section class="btt-seccio btt-fons-blau btt-banda-prova">
   <div class="btt-caixa">
-    <div class="btt-fila btt-fila-meitats">
+    <div class="btt-fila btt-fila-crida">
       <div class="btt-col">
-
-        <img class="btt-foto" style="height: 360px;" src="../imatges/btt-escola-explicacio-a-la-sorra.jpg"
-             alt="A player explains a move to two teammates on the sand at Platja de la Paella">
+        <p class="btt-banda-meta">No commitment</p>
+        <h2 class="btt-titol-2 btt-blanc">Free trial lesson</h2>
+        <p class="btt-blanc">Come and try it: we'll set up a lesson with a coach, adapted to your level. Message us on WhatsApp and we'll find a day.</p>
       </div>
-      <div class="btt-col">
-        <h2 class="btt-titol-2">Lessons that fit you</h2>
-        <p>Lessons for all levels, with qualified coaches with national and international experience.</p>
-
-        <ul class="btt-llista-enllacos btt-llista-clara" style="margin-top: 4px;">
-          <li style="padding: 12px 0;"><strong>When:</strong> weekdays or weekends</li>
-          <li style="padding: 12px 0;"><strong>How:</strong> one-to-one, in pairs or in groups</li>
-          <li style="padding: 12px 0;"><strong>Who for:</strong> members and non-members</li>
-          <li style="padding: 12px 0;"><strong>Prices:</strong> discounts and packs depending on the format <span class="btt-pendent">[PRICES]</span></li>
-        </ul>
+      <div class="btt-botons">
+        <a class="btt-boto btt-boto-principal btt-boto-whatsapp" href="https://wa.me/34613381061?text=Hi%21%20I%20found%20you%20on%20the%20club%27s%20website%20and%20would%20like%20to%20book%20the%20school%27s%20free%20trial%20lesson.">Book it on WhatsApp</a>
       </div>
-  </div>
+    </div>
   </div>
 </section>
 
-<section class="btt-seccio btt-fons-clar">
-  <div class="btt-caixa">
-    <h2 class="btt-titol-2">Lessons for all levels</h2>
-    <div class="btt-fila btt-fila-3">
-      <div class="btt-targeta btt-targeta-blanca">
-        <h3 class="btt-titol-3">Beginners</h3>
-        <p>For those starting out and those who want to improve the basics of their game.</p>
-        <p class="btt-text-petit"><strong><span class="btt-pendent">[SCHEDULE · PRICE]</span></strong></p>
-      </div>
-      <div class="btt-targeta btt-targeta-blanca">
-        <h3 class="btt-titol-3">Intermediate/advanced</h3>
-        <p>For experienced players who usually compete at regional or national level.</p>
-        <p class="btt-text-petit"><strong><span class="btt-pendent">[SCHEDULE · PRICE]</span></strong></p>
-      </div>
-      <div class="btt-targeta btt-targeta-blanca">
-        <h3 class="btt-titol-3">BTT Junior</h3>
-        <p>A group for the children's and junior categories.</p>
-        <p class="btt-text-petit"><strong><span class="btt-pendent">[AGES · SCHEDULE · PRICE]</span></strong></p>
-      </div>
-  </div>
-  </div>
-</section>
+<EscolaTarifes l="en" />
 
 <section class="btt-seccio btt-fons-blanc">
   <div class="btt-caixa">
@@ -79,15 +60,15 @@ import Pagina from '../../layouts/Pagina.astro';
 
 <section class="btt-seccio btt-fons-clar">
   <div class="btt-caixa">
-    <div class="btt-fila btt-fila-crida">
-      <div class="btt-col">
-        <h2 class="btt-titol-2">Try a lesson</h2>
-        <p>Message us on WhatsApp at <strong>+34 613 381 061</strong> and we'll tell you about schedules and availability.</p>
+    <h2 class="btt-titol-2">Frequently asked questions</h2>
+    <div class="btt-col" style="gap: 12px; max-width: 820px;">
+      <details class="btt-acordio"><summary>Do I need experience to start?</summary><p>No. The Beginner/Intermediate level is for those starting out and those who want to improve their technique.</p></details>
+      <details class="btt-acordio"><summary>Does the trial lesson cost anything?</summary><p>No, it's free. Message us on WhatsApp and we'll arrange it.</p></details>
+      <details class="btt-acordio"><summary>Do I have to be a member to take lessons?</summary><p>No. Lessons are open to members and non-members. Members get a reduced rate.</p></details>
+      <details class="btt-acordio"><summary>Are there lessons for children?</summary><p>Yes. The BTT Junior group is for boys and girls up to 14, and they pay the member rate.</p></details>
+      <details class="btt-acordio"><summary>How are schedules set?</summary><p>They're agreed with the coaches, depending on the player's and the group's availability.</p></details>
       </div>
-      <div class="btt-botons">
-        <a class="btt-boto btt-boto-principal" href="https://wa.me/34613381061?text=Hi%21%20I%20found%20you%20on%20the%20club%27s%20website%20and%20I%27m%20interested%20in%20the%20school.">I want to join</a>
-      </div>
-  </div>
+    <p style="margin-top: 24px;"><strong>Any questions?</strong> <a class="btt-enllac" href="https://wa.me/34613381061?text=Hi%21%20I%20found%20you%20on%20the%20club%27s%20website%20and%20have%20some%20questions%20about%20the%20school.">Message us on WhatsApp →</a></p>
   </div>
 </section>
 </Pagina>

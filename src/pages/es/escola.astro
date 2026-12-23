@@ -1,59 +1,40 @@
 ---
+import EscolaNivells from '../../components/EscolaNivells.astro';
+import EscolaTarifes from '../../components/EscolaTarifes.astro';
 import Pagina from '../../layouts/Pagina.astro';
 ---
-<Pagina l="es" pagina="escola" titol="Escuela · Club Esportiu Beach Tennis Torredembarra">
+<Pagina l="es" pagina="escola" titol="Clases de tenis playa en Torredembarra · Escuela del Club Esportiu Beach Tennis Torredembarra" descripcio="Clases de tenis playa en Torredembarra para todos los niveles: BTT Júnior (hasta 14 años), Iniciación/Medio y Avanzado. Clase de prueba gratuita. Tarifas para socios y no socios.">
 <section class="btt-seccio btt-fons-blau btt-cap-pagina">
   <div class="btt-caixa">
-    <h1 class="btt-titol-1">Escuela de tenis playa</h1>
-    <p class="btt-text-gran btt-blanc">Aprender, perfeccionar la técnica y disfrutar de la práctica del tenis playa, para socios/as y no socios/as.</p>
+    <h1 class="btt-titol-1">Clases de tenis playa en Torredembarra</h1>
+    <p class="btt-text-gran btt-blanc">Escuela del club en la Platja de la Paella, para todos los niveles.</p>
+    <div class="btt-escola-dades"><div class="btt-escola-dada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg><span>Entre semana o el fin de semana</span></div><div class="btt-escola-dada"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5.5"/></svg><span>Individual, en pareja o en grupo</span></div><div class="btt-escola-dada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><span>Para socios/as y no socios/as</span></div></div>
+    <div class="btt-botons" style="margin-top: 8px;">
+      <a class="btt-boto btt-boto-principal" href="https://wa.me/34613381061?text=%C2%A1Hola%21%20Vengo%20de%20la%20web%20del%20club%20y%20quer%C3%ADa%20hacer%20la%20clase%20de%20prueba%20gratuita%20de%20la%20escuela.">Reserva la clase de prueba gratuita</a>
+      <a class="btt-boto btt-boto-contorn-blanc" href="#tarifes">Ver tarifas</a>
+    </div>
   </div>
 </section>
 
-<section class="btt-seccio btt-fons-blanc">
+
+<EscolaNivells l="es" />
+
+<section class="btt-seccio btt-fons-blau btt-banda-prova">
   <div class="btt-caixa">
-    <div class="btt-fila btt-fila-meitats">
+    <div class="btt-fila btt-fila-crida">
       <div class="btt-col">
-
-        <img class="btt-foto" style="height: 360px;" src="../imatges/btt-escola-explicacio-a-la-sorra.jpg"
-             alt="Un jugador explica una jugada a dos compañeras en la arena de la Platja de la Paella">
+        <p class="btt-banda-meta">Sin compromiso</p>
+        <h2 class="btt-titol-2 btt-blanc">Clase de prueba gratuita</h2>
+        <p class="btt-blanc">Ven a probarlo: organizamos una clase con un entrenador o entrenadora, adaptada a tu nivel. Escríbenos por WhatsApp y buscamos el día.</p>
       </div>
-      <div class="btt-col">
-        <h2 class="btt-titol-2">Clases a tu medida</h2>
-        <p>Clases para todos los niveles, con entrenadores/as titulados con experiencia nacional e internacional.</p>
-
-        <ul class="btt-llista-enllacos btt-llista-clara" style="margin-top: 4px;">
-          <li style="padding: 12px 0;"><strong>Cuándo:</strong> entre semana o el fin de semana</li>
-          <li style="padding: 12px 0;"><strong>Cómo:</strong> individual, en pareja o en grupo</li>
-          <li style="padding: 12px 0;"><strong>Para quién:</strong> socios/as y no socios/as</li>
-          <li style="padding: 12px 0;"><strong>Precios:</strong> descuentos y packs según el formato <span class="btt-pendent">[PRECIOS]</span></li>
-        </ul>
+      <div class="btt-botons">
+        <a class="btt-boto btt-boto-principal btt-boto-whatsapp" href="https://wa.me/34613381061?text=%C2%A1Hola%21%20Vengo%20de%20la%20web%20del%20club%20y%20quer%C3%ADa%20hacer%20la%20clase%20de%20prueba%20gratuita%20de%20la%20escuela.">Resérvala por WhatsApp</a>
       </div>
-  </div>
+    </div>
   </div>
 </section>
 
-<section class="btt-seccio btt-fons-clar">
-  <div class="btt-caixa">
-    <h2 class="btt-titol-2">Clases para todos los niveles</h2>
-    <div class="btt-fila btt-fila-3">
-      <div class="btt-targeta btt-targeta-blanca">
-        <h3 class="btt-titol-3">Iniciación</h3>
-        <p>Para quien empieza y para quien quiere mejorar la base del juego.</p>
-        <p class="btt-text-petit"><strong><span class="btt-pendent">[HORARIO · PRECIO]</span></strong></p>
-      </div>
-      <div class="btt-targeta btt-targeta-blanca">
-        <h3 class="btt-titol-3">Nivel medio/avanzado</h3>
-        <p>Para jugadores/as con experiencia, que normalmente compiten a nivel autonómico o estatal.</p>
-        <p class="btt-text-petit"><strong><span class="btt-pendent">[HORARIO · PRECIO]</span></strong></p>
-      </div>
-      <div class="btt-targeta btt-targeta-blanca">
-        <h3 class="btt-titol-3">BTT Júnior</h3>
-        <p>Grupo para la categoría infantil y júnior.</p>
-        <p class="btt-text-petit"><strong><span class="btt-pendent">[EDADES · HORARIO · PRECIO]</span></strong></p>
-      </div>
-  </div>
-  </div>
-</section>
+<EscolaTarifes l="es" />
 
 <section class="btt-seccio btt-fons-blanc">
   <div class="btt-caixa">
@@ -79,15 +60,15 @@ import Pagina from '../../layouts/Pagina.astro';
 
 <section class="btt-seccio btt-fons-clar">
   <div class="btt-caixa">
-    <div class="btt-fila btt-fila-crida">
-      <div class="btt-col">
-        <h2 class="btt-titol-2">Prueba una clase</h2>
-        <p>Escríbenos por WhatsApp al <strong>+34 613 381 061</strong> y te explicamos horarios y plazas.</p>
+    <h2 class="btt-titol-2">Preguntas frecuentes</h2>
+    <div class="btt-col" style="gap: 12px; max-width: 820px;">
+      <details class="btt-acordio"><summary>¿Hace falta experiencia para empezar?</summary><p>No. El nivel Iniciación/Medio es para quien empieza y para quien quiere mejorar la técnica.</p></details>
+      <details class="btt-acordio"><summary>¿La clase de prueba tiene coste?</summary><p>No, es gratuita. Escríbenos por WhatsApp y la organizamos.</p></details>
+      <details class="btt-acordio"><summary>¿Hay que ser socio/a para dar clases?</summary><p>No. Las clases son para socios/as y no socios/as. Los socios/as tienen tarifa reducida.</p></details>
+      <details class="btt-acordio"><summary>¿Hay clases para niños y niñas?</summary><p>Sí. El grupo BTT Júnior es para niños y niñas de hasta 14 años, y pagan la tarifa de socio.</p></details>
+      <details class="btt-acordio"><summary>¿Cómo se fijan los horarios?</summary><p>Se acuerdan con los entrenadores, según la disponibilidad del alumno y del grupo.</p></details>
       </div>
-      <div class="btt-botons">
-        <a class="btt-boto btt-boto-principal" href="https://wa.me/34613381061?text=%C2%A1Hola%21%20Vengo%20de%20la%20web%20del%20club%20y%20me%20interesa%20la%20escuela.">Quiero apuntarme</a>
-      </div>
-  </div>
+    <p style="margin-top: 24px;"><strong>¿Tienes dudas?</strong> <a class="btt-enllac" href="https://wa.me/34613381061?text=%C2%A1Hola%21%20Vengo%20de%20la%20web%20del%20club%20y%20tengo%20dudas%20sobre%20la%20escuela.">Escríbenos por WhatsApp →</a></p>
   </div>
 </section>
 </Pagina>
