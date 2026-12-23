@@ -60,7 +60,7 @@ const fila = z.object({
 const tarifa = z.object({ no_socis: z.array(fila).min(1), socis: z.array(fila).min(1) });
 const escola = defineCollection({
   loader: file('./src/contingut/escola-tarifes.json', { parser: (t) => ({ tarifes: JSON.parse(t) }) }),
-  schema: z.object({ temporada: text, inicial: tarifa, avancat: tarifa }),
+  schema: z.object({ temporada: text, inscripcio_enllac: opcional(enllac), inicial: tarifa, avancat: tarifa }),
 });
 
 export const collections = { noticies, torneigs, escola };

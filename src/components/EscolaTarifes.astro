@@ -9,15 +9,15 @@ const T = {
   ca: { titol: 'Tarifes', temporada: 'Classes amb entrenador/a · Temporada', g1: 'Júnior i Iniciació/Mitjà', g2: 'Avançat',
         noSoci: 'No soci', soci: 'Soci', tria: 'Tria la teva tarifa', junior: 'Els alumnes del grup Júnior (fins a 14 anys) paguen sempre la tarifa de soci.',
         pers: (n: number) => n === 1 ? '1 persona' : `${n} persones`, hora: 'per persona i hora',
-        pack: (p: string, t: string) => `Pack 4 classes: ${t} (${p}/classe)`, desc: (x: string) => `Amb el pack de 4 classes, ${x} menys per classe.`, pendent: '[PREU]' },
+        pack: (p: string, t: string) => `Pack 4 classes: ${t} (${p}/classe)`, desc: (x: string) => `Amb el pack de 4 classes, ${x} menys per classe.`, pendent: '[PREU]', insTitol: 'Vols apuntar-te?', insTxt: 'Omple el formulari amb el teu nivell i la teva disponibilitat, i els entrenadors et contactaran per acordar l\'horari.', insBoto: 'Formulari d\'inscripció', aviat: 'Properament' },
   es: { titol: 'Tarifas', temporada: 'Clases con entrenador/a · Temporada', g1: 'Júnior e Iniciación/Medio', g2: 'Avanzado',
         noSoci: 'No socio', soci: 'Socio', tria: 'Elige tu tarifa', junior: 'Los alumnos del grupo Júnior (hasta 14 años) pagan siempre la tarifa de socio.',
         pers: (n: number) => n === 1 ? '1 persona' : `${n} personas`, hora: 'por persona y hora',
-        pack: (p: string, t: string) => `Pack 4 clases: ${t} (${p}/clase)`, desc: (x: string) => `Con el pack de 4 clases, ${x} menos por clase.`, pendent: '[PRECIO]' },
+        pack: (p: string, t: string) => `Pack 4 clases: ${t} (${p}/clase)`, desc: (x: string) => `Con el pack de 4 clases, ${x} menos por clase.`, pendent: '[PRECIO]', insTitol: '¿Quieres apuntarte?', insTxt: 'Rellena el formulario con tu nivel y tu disponibilidad, y los entrenadores te contactarán para acordar el horario.', insBoto: 'Formulario de inscripción', aviat: 'Próximamente' },
   en: { titol: 'Prices', temporada: 'Coached lessons · Season', g1: 'Junior and Beginner/Intermediate', g2: 'Advanced',
         noSoci: 'Non-member', soci: 'Member', tria: 'Choose your rate', junior: 'Junior group players (up to 14) always pay the member rate.',
         pers: (n: number) => n === 1 ? '1 person' : `${n} people`, hora: 'per person, per hour',
-        pack: (p: string, t: string) => `4-lesson pack: ${t} (${p}/lesson)`, desc: (x: string) => `With the 4-lesson pack, ${x} less per lesson.`, pendent: '[PRICE]' },
+        pack: (p: string, t: string) => `4-lesson pack: ${t} (${p}/lesson)`, desc: (x: string) => `With the 4-lesson pack, ${x} less per lesson.`, pendent: '[PRICE]', insTitol: 'Want to sign up?', insTxt: 'Fill in the form with your level and availability, and the coaches will contact you to agree a schedule.', insBoto: 'Sign-up form', aviat: 'Coming soon' },
 }[l];
 const eur = (n: number) => (l === 'en' ? `€${n}` : `${n} €`);
 const descompte = (files: any[]) => {
@@ -66,5 +66,16 @@ const tarifes = [['no', T.noSoci], ['si', T.soci]] as const;
         })}
       </div>
     ))}
+    <div class="btt-destacat btt-escola-inscripcio">
+      <div class="btt-col">
+        <h3 class="btt-titol-3">{T.insTitol}</h3>
+        <p>{T.insTxt}</p>
+      </div>
+      <div class="btt-botons">
+        {d.inscripcio_enllac
+          ? <a class="btt-boto btt-boto-principal" href={d.inscripcio_enllac} target="_blank" rel="noopener">{T.insBoto}</a>
+          : <span class="btt-boto btt-boto-principal btt-boto-desactivat" aria-disabled="true">{T.insBoto} · {T.aviat}</span>}
+      </div>
+    </div>
   </div>
 </section>

@@ -42,3 +42,6 @@
 .btt-preu-xifra { font-family: "BTT Titols", "Arial Narrow", sans-serif; font-weight: 700; font-size: 44px; line-height: 1; color: #06455F; margin-top: 6px; }
 .btt-preu-unitat { font-size: 13px; color: #2E4A57; }
 .btt-preu-pack { font-size: 13px; color: #2E4A57; border-top: 1px solid #C9DCE3; padding-top: 8px; margin-top: 8px; }
+.btt-escola-inscripcio { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.btt-escola-inscripcio .btt-col { flex: 1 1 320px; }
+.btt-boto-desactivat { opacity: .45; cursor: not-allowed; pointer-events: none; }

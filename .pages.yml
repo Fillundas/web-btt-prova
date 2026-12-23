@@ -112,6 +112,7 @@ content:
     format: json
     fields:
       - { name: temporada, label: Temporada, type: string, required: true, description: "Per exemple 2026/2027" }
+      - { name: inscripcio_enllac, label: "Enllaç del formulari d'inscripció", type: string, description: "Enllaç del Google Forms. Si es deixa buit, el botó surt desactivat amb «Properament»." }
       - name: inicial
         label: Júnior i Iniciació/Mitjà
         type: object
