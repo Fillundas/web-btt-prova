@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 // El panell pot desar camps buits com a "" o null: els tractem com si no hi fossin.
@@ -52,4 +52,15 @@ const torneigs = defineCollection({
     }),
 });
 
-export const collections = { noticies, torneigs };
+const fila = z.object({
+  persones: z.number().int().min(1),
+  hora: opcional(z.number().min(0)),
+  pack: opcional(z.number().min(0)),
+});
+const tarifa = z.object({ no_socis: z.array(fila).min(1), socis: z.array(fila).min(1) });
+const escola = defineCollection({
+  loader: file('./src/contingut/escola-tarifes.json', { parser: (t) => ({ tarifes: JSON.parse(t) }) }),
+  schema: z.object({ temporada: text, inicial: tarifa, avancat: tarifa }),
+});
+
+export const collections = { noticies, torneigs, escola };

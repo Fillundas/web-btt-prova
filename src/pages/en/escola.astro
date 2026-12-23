@@ -1,4 +1,6 @@
 ---
+import EscolaNivells from '../../components/EscolaNivells.astro';
+import EscolaTarifes from '../../components/EscolaTarifes.astro';
 import Pagina from '../../layouts/Pagina.astro';
 ---
 <Pagina l="en" pagina="escola" titol="School · Club Esportiu Beach Tennis Torredembarra">
@@ -25,35 +27,16 @@ import Pagina from '../../layouts/Pagina.astro';
           <li style="padding: 12px 0;"><strong>When:</strong> weekdays or weekends</li>
           <li style="padding: 12px 0;"><strong>How:</strong> one-to-one, in pairs or in groups</li>
           <li style="padding: 12px 0;"><strong>Who for:</strong> members and non-members</li>
-          <li style="padding: 12px 0;"><strong>Prices:</strong> discounts and packs depending on the format <span class="btt-pendent">[PRICES]</span></li>
+          <li style="padding: 12px 0;"><strong>Prices:</strong> single lesson or 4-lesson pack, with reduced prices for members and juniors. <a class="btt-enllac" href="#tarifes">See prices →</a></li>
         </ul>
       </div>
   </div>
   </div>
 </section>
 
-<section class="btt-seccio btt-fons-clar">
-  <div class="btt-caixa">
-    <h2 class="btt-titol-2">Lessons for all levels</h2>
-    <div class="btt-fila btt-fila-3">
-      <div class="btt-targeta btt-targeta-blanca">
-        <h3 class="btt-titol-3">Beginners</h3>
-        <p>For those starting out and those who want to improve the basics of their game.</p>
-        <p class="btt-text-petit"><strong><span class="btt-pendent">[SCHEDULE · PRICE]</span></strong></p>
-      </div>
-      <div class="btt-targeta btt-targeta-blanca">
-        <h3 class="btt-titol-3">Intermediate/advanced</h3>
-        <p>For experienced players who usually compete at regional or national level.</p>
-        <p class="btt-text-petit"><strong><span class="btt-pendent">[SCHEDULE · PRICE]</span></strong></p>
-      </div>
-      <div class="btt-targeta btt-targeta-blanca">
-        <h3 class="btt-titol-3">BTT Junior</h3>
-        <p>A group for the children's and junior categories.</p>
-        <p class="btt-text-petit"><strong><span class="btt-pendent">[AGES · SCHEDULE · PRICE]</span></strong></p>
-      </div>
-  </div>
-  </div>
-</section>
+<EscolaNivells l="en" />
+
+<EscolaTarifes l="en" />
 
 <section class="btt-seccio btt-fons-blanc">
   <div class="btt-caixa">

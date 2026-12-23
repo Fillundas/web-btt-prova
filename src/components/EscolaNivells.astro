@@ -1,0 +1,64 @@
+---
+// Nivells de l'Escola, agrupats per entrenadors i tarifes. Textos fixos en tres idiomes.
+import type { Idioma } from '../lib/idioma';
+const { l } = Astro.props as { l: Idioma };
+const T = {
+  ca: {
+    titol: 'Classes per a tots els nivells',
+    g1: 'Júnior i Iniciació/Mitjà', g1nota: 'Mateix equip d\'entrenadors i mateixes tarifes.',
+    junior: 'BTT Júnior', juniorTxt: 'Grup per a nens i nenes fins a 14 anys.',
+    inici: 'Iniciació / Mitjà', iniciTxt: 'Per a qui comença i per a qui ja juga i vol millorar la tècnica.',
+    g2: 'Avançat', g2nota: 'Entrenadors i tarifes propis.',
+    avancat: 'Avançat', avancatTxt: 'Per a jugadors/es amb experiència, que normalment competeixen a nivell autonòmic o estatal.',
+    horari: 'Horaris a convenir amb els entrenadors, segons la disponibilitat.', tarifes: 'Veure tarifes →',
+  },
+  es: {
+    titol: 'Clases para todos los niveles',
+    g1: 'Júnior e Iniciación/Medio', g1nota: 'Mismo equipo de entrenadores y mismas tarifas.',
+    junior: 'BTT Júnior', juniorTxt: 'Grupo para niños y niñas de hasta 14 años.',
+    inici: 'Iniciación / Medio', iniciTxt: 'Para quien empieza y para quien ya juega y quiere mejorar la técnica.',
+    g2: 'Avanzado', g2nota: 'Entrenadores y tarifas propios.',
+    avancat: 'Avanzado', avancatTxt: 'Para jugadores/as con experiencia, que normalmente compiten a nivel autonómico o estatal.',
+    horari: 'Horarios a convenir con los entrenadores, según disponibilidad.', tarifes: 'Ver tarifas →',
+  },
+  en: {
+    titol: 'Classes for every level',
+    g1: 'Junior and Beginner/Intermediate', g1nota: 'Same coaching team and same prices.',
+    junior: 'BTT Junior', juniorTxt: 'Group for boys and girls up to 14 years old.',
+    inici: 'Beginner / Intermediate', iniciTxt: 'For those starting out and for players who want to improve their technique.',
+    g2: 'Advanced', g2nota: 'Its own coaches and prices.',
+    avancat: 'Advanced', avancatTxt: 'For experienced players, usually competing at regional or national level.',
+    horari: 'Schedules agreed with the coaches, depending on availability.', tarifes: 'See prices →',
+  },
+}[l];
+---
+<section class="btt-seccio btt-fons-clar">
+  <div class="btt-caixa">
+    <h2 class="btt-titol-2">{T.titol}</h2>
+    <div class="btt-escola-grups">
+      <div class="btt-escola-grup">
+        <h3 class="btt-titol-3">{T.g1}</h3>
+        <p class="btt-text-petit">{T.g1nota} <a class="btt-enllac" href="#tarifes-inicial">{T.tarifes}</a></p>
+        <div class="btt-fila btt-fila-meitats">
+          <div class="btt-targeta btt-targeta-blanca">
+            <h4 class="btt-titol-3">{T.junior}</h4>
+            <p>{T.juniorTxt}</p>
+          </div>
+          <div class="btt-targeta btt-targeta-blanca">
+            <h4 class="btt-titol-3">{T.inici}</h4>
+            <p>{T.iniciTxt}</p>
+          </div>
+        </div>
+      </div>
+      <div class="btt-escola-grup">
+        <h3 class="btt-titol-3">{T.g2}</h3>
+        <p class="btt-text-petit">{T.g2nota} <a class="btt-enllac" href="#tarifes-avancat">{T.tarifes}</a></p>
+        <div class="btt-targeta btt-targeta-blanca">
+          <h4 class="btt-titol-3">{T.avancat}</h4>
+          <p>{T.avancatTxt}</p>
+        </div>
+      </div>
+    </div>
+    <p class="btt-text-petit" style="margin-top: 24px;">{T.horari}</p>
+  </div>
+</section>

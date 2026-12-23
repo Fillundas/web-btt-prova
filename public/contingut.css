@@ -6,3 +6,16 @@
 .btt-agenda-torneig:not([hidden]) ~ .btt-agenda-torneig .btt-agenda-linia { display: block; }
 .btt-farciment { display: none; }
 @media (min-width: 1025px) { .btt-farciment { display: block; } }
+
+/* Escola: grups de nivells i taules de tarifes */
+.btt-escola-grups { display: grid; gap: 40px; }
+@media (min-width: 1025px) { .btt-escola-grups { grid-template-columns: 1fr 1fr; gap: 48px; } }
+.btt-escola-grup { display: flex; flex-direction: column; gap: 12px; }
+.btt-escola-grup h4.btt-titol-3 { font-size: 1.15rem; }
+.btt-pestanyes { display: grid; gap: 24px; }
+.btt-pestanyes-botons { display: flex; flex-wrap: wrap; gap: 8px; }
+.btt-pestanyes-botons button { font: inherit; font-weight: 700; padding: 8px 14px; border: 2px solid #06455F; background: #fff; color: #06455F; cursor: pointer; }
+.btt-pestanyes-botons button[aria-selected="true"] { background: #06455F; color: #fff; }
+.btt-pestanyes.btt-amb-botons .btt-pestanya caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.btt-quotes { width: 100%; border-collapse: collapse; }
+.btt-quotes tbody td { text-align: right; padding-left: 12px; }

@@ -1,4 +1,6 @@
 ---
+import EscolaNivells from '../components/EscolaNivells.astro';
+import EscolaTarifes from '../components/EscolaTarifes.astro';
 import Pagina from '../layouts/Pagina.astro';
 ---
 <Pagina l="ca" pagina="escola" titol="Escola · Club Esportiu Beach Tennis Torredembarra">
@@ -25,35 +27,16 @@ import Pagina from '../layouts/Pagina.astro';
           <li style="padding: 12px 0;"><strong>Quan:</strong> entre setmana o el cap de setmana</li>
           <li style="padding: 12px 0;"><strong>Com:</strong> individual, en parella o en grup</li>
           <li style="padding: 12px 0;"><strong>Per a qui:</strong> socis/es i no socis/es</li>
-          <li style="padding: 12px 0;"><strong>Preus:</strong> descomptes i packs segons el format <span class="btt-pendent">[PREUS]</span></li>
+          <li style="padding: 12px 0;"><strong>Preus:</strong> classe solta o pack de 4 classes, amb tarifa reduïda per a socis/es i júnior. <a class="btt-enllac" href="#tarifes">Veure tarifes →</a></li>
         </ul>
       </div>
   </div>
   </div>
 </section>
 
-<section class="btt-seccio btt-fons-clar">
-  <div class="btt-caixa">
-    <h2 class="btt-titol-2">Classes per a tots els nivells</h2>
-    <div class="btt-fila btt-fila-3">
-      <div class="btt-targeta btt-targeta-blanca">
-        <h3 class="btt-titol-3">Iniciació</h3>
-        <p>Per a qui comença i per a qui vol millorar la base del joc.</p>
-        <p class="btt-text-petit"><strong><span class="btt-pendent">[HORARI · PREU]</span></strong></p>
-      </div>
-      <div class="btt-targeta btt-targeta-blanca">
-        <h3 class="btt-titol-3">Nivell mitjà/avançat</h3>
-        <p>Per a jugadors/es amb experiència, que normalment competeixen a nivell autonòmic o estatal.</p>
-        <p class="btt-text-petit"><strong><span class="btt-pendent">[HORARI · PREU]</span></strong></p>
-      </div>
-      <div class="btt-targeta btt-targeta-blanca">
-        <h3 class="btt-titol-3">BTT Júnior</h3>
-        <p>Grup per a la categoria infantil i júnior.</p>
-        <p class="btt-text-petit"><strong><span class="btt-pendent">[EDATS · HORARI · PREU]</span></strong></p>
-      </div>
-  </div>
-  </div>
-</section>
+<EscolaNivells l="ca" />
+
+<EscolaTarifes l="ca" />
 
 <section class="btt-seccio btt-fons-blanc">
   <div class="btt-caixa">

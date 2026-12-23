@@ -1,0 +1,65 @@
+---
+// Taules de tarifes de l'Escola. Les dades s'editen al panell (Escola · Tarifes).
+import { getEntry } from 'astro:content';
+import type { Idioma } from '../lib/idioma';
+import Text from './Text.astro';
+const { l } = Astro.props as { l: Idioma };
+const d = (await getEntry('escola', 'tarifes'))!.data;
+const T = {
+  ca: { titol: 'Tarifes classes amb entrenador/a', temporada: 'Temporada', g1: 'Júnior i Iniciació/Mitjà', g2: 'Avançat',
+        noSocis: 'No socis', socis1: 'Socis i júnior (fins a 14 anys)', socis2: 'Socis', persones: 'Persones', pers: (n: number) => n === 1 ? '1 persona' : `${n} persones`,
+        hora: '1 hora', pack: 'Pack 4 classes', nota: 'Preus per persona i sessió.', desc: (x: number) => `Pack de 4 classes: descompte de ${x} € per classe.`, pendent: '[PREU]' },
+  es: { titol: 'Tarifas de clases con entrenador/a', temporada: 'Temporada', g1: 'Júnior e Iniciación/Medio', g2: 'Avanzado',
+        noSocis: 'No socios', socis1: 'Socios y júnior (hasta 14 años)', socis2: 'Socios', persones: 'Personas', pers: (n: number) => n === 1 ? '1 persona' : `${n} personas`,
+        hora: '1 hora', pack: 'Pack 4 clases', nota: 'Precios por persona y sesión.', desc: (x: number) => `Pack de 4 clases: descuento de ${x} € por clase.`, pendent: '[PRECIO]' },
+  en: { titol: 'Coached lesson prices', temporada: 'Season', g1: 'Junior and Beginner/Intermediate', g2: 'Advanced',
+        noSocis: 'Non-members', socis1: 'Members and juniors (up to 14)', socis2: 'Members', persones: 'People', pers: (n: number) => n === 1 ? '1 person' : `${n} people`,
+        hora: '1 hour', pack: '4-lesson pack', nota: 'Prices per person and session.', desc: (x: number) => `4-lesson pack: €${x} off per lesson.`, pendent: '[PRICE]' },
+}[l];
+const eur = (n: number) => (l === 'en' ? `€${n}` : `${n} €`);
+// Descompte del pack, si és igual a totes les files amb preu
+const descompte = (files: any[]) => {
+  const v = [...new Set(files.filter((f) => f.hora != null && f.pack != null).map((f) => f.hora - f.pack))];
+  return v.length === 1 && v[0] > 0 ? v[0] : null;
+};
+const grups = [
+  { id: 'tarifes-inicial', titol: T.g1, t: d.inicial, socis: T.socis1 },
+  { id: 'tarifes-avancat', titol: T.g2, t: d.avancat, socis: T.socis2 },
+];
+---
+<section class="btt-seccio btt-fons-blanc" id="tarifes">
+  <div class="btt-caixa">
+    <h2 class="btt-titol-2">{T.titol}</h2>
+    <p class="btt-text-petit">{T.temporada} {d.temporada}</p>
+    <div class="btt-escola-grups">
+      {grups.map((g) => {
+        const desc = descompte([...g.t.no_socis, ...g.t.socis]);
+        return (
+          <div class="btt-escola-grup" id={g.id}>
+            <h3 class="btt-titol-3">{g.titol}</h3>
+            <div class="btt-pestanyes" data-pestanyes>
+              {[['no', T.noSocis, g.t.no_socis], ['si', g.socis, g.t.socis]].map(([k, nom, files]: any, i) => (
+                <div class="btt-pestanya" data-pestanya={nom}>
+                  <table class="btt-quotes">
+                    <caption>{nom}</caption>
+                    <thead><tr><th scope="col">{T.persones}</th><th scope="col">{T.hora}</th><th scope="col">{T.pack}</th></tr></thead>
+                    <tbody>
+                      {files.map((f: any) => (
+                        <tr>
+                          <th scope="row">{T.pers(f.persones)}</th>
+                          <td>{f.hora != null ? eur(f.hora) : <Text text={T.pendent} />}</td>
+                          <td>{f.pack != null ? `${eur(f.pack)} × 4 = ${eur(f.pack * 4)}` : <Text text={T.pendent} />}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ))}
+            </div>
+            <p class="btt-text-petit">{T.nota}{desc && ` ${T.desc(desc)}`}</p>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

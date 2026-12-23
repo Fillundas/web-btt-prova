@@ -1,4 +1,6 @@
 ---
+import EscolaNivells from '../../components/EscolaNivells.astro';
+import EscolaTarifes from '../../components/EscolaTarifes.astro';
 import Pagina from '../../layouts/Pagina.astro';
 ---
 <Pagina l="es" pagina="escola" titol="Escuela · Club Esportiu Beach Tennis Torredembarra">
@@ -25,35 +27,16 @@ import Pagina from '../../layouts/Pagina.astro';
           <li style="padding: 12px 0;"><strong>Cuándo:</strong> entre semana o el fin de semana</li>
           <li style="padding: 12px 0;"><strong>Cómo:</strong> individual, en pareja o en grupo</li>
           <li style="padding: 12px 0;"><strong>Para quién:</strong> socios/as y no socios/as</li>
-          <li style="padding: 12px 0;"><strong>Precios:</strong> descuentos y packs según el formato <span class="btt-pendent">[PRECIOS]</span></li>
+          <li style="padding: 12px 0;"><strong>Precios:</strong> clase suelta o pack de 4 clases, con tarifa reducida para socios/as y júnior. <a class="btt-enllac" href="#tarifes">Ver tarifas →</a></li>
         </ul>
       </div>
   </div>
   </div>
 </section>
 
-<section class="btt-seccio btt-fons-clar">
-  <div class="btt-caixa">
-    <h2 class="btt-titol-2">Clases para todos los niveles</h2>
-    <div class="btt-fila btt-fila-3">
-      <div class="btt-targeta btt-targeta-blanca">
-        <h3 class="btt-titol-3">Iniciación</h3>
-        <p>Para quien empieza y para quien quiere mejorar la base del juego.</p>
-        <p class="btt-text-petit"><strong><span class="btt-pendent">[HORARIO · PRECIO]</span></strong></p>
-      </div>
-      <div class="btt-targeta btt-targeta-blanca">
-        <h3 class="btt-titol-3">Nivel medio/avanzado</h3>
-        <p>Para jugadores/as con experiencia, que normalmente compiten a nivel autonómico o estatal.</p>
-        <p class="btt-text-petit"><strong><span class="btt-pendent">[HORARIO · PRECIO]</span></strong></p>
-      </div>
-      <div class="btt-targeta btt-targeta-blanca">
-        <h3 class="btt-titol-3">BTT Júnior</h3>
-        <p>Grupo para la categoría infantil y júnior.</p>
-        <p class="btt-text-petit"><strong><span class="btt-pendent">[EDADES · HORARIO · PRECIO]</span></strong></p>
-      </div>
-  </div>
-  </div>
-</section>
+<EscolaNivells l="es" />
+
+<EscolaTarifes l="es" />
 
 <section class="btt-seccio btt-fons-blanc">
   <div class="btt-caixa">
