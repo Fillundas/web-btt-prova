@@ -12,7 +12,7 @@
 @media (min-width: 1025px) { .btt-nivells { grid-template-columns: 2fr 1fr; gap: 24px; } }
 .btt-nivells-grup { background: #FFFFFF; border-top: 6px solid #06455F; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
 .btt-nivells-grup-sol { border-top-color: #C1142B; }
-.btt-nivells-targetes { display: grid; gap: 16px; }
+.btt-nivells-targetes { display: grid; gap: 16px; flex: 1; }
 @media (min-width: 640px) { .btt-nivells-grup:not(.btt-nivells-grup-sol) .btt-nivells-targetes { grid-template-columns: 1fr 1fr; } }
 .btt-nivell { display: flex; flex-direction: column; text-decoration: none; color: #2E4A57; background: #E8F1F4; height: 100%; }
 .btt-nivell img { width: 100%; height: 170px; object-fit: cover; display: block; }
@@ -52,3 +52,11 @@
 .btt-escola-inscripcio { margin-top: 40px; background: #E8F1F4; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .btt-escola-inscripcio .btt-col { flex: 1 1 320px; }
 .btt-boto-desactivat { opacity: .45; cursor: not-allowed; pointer-events: none; }
+
+/* Escola: la secció de tarifes i la d'entrenadors són blanques; sense doble espai entre elles */
+#tarifes { padding-bottom: 0; }
+/* Mòbil: el botó d'inscripció ocupa l'amplada del requadre */
+@media (max-width: 767px) {
+  .btt-escola-inscripcio .btt-botons { width: 100%; align-items: stretch; }
+  .btt-escola-inscripcio .btt-boto { white-space: normal; text-align: center; line-height: 1.3; }
+}
