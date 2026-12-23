@@ -1,28 +1,16 @@
-// Converteix cada grup de taules en pestanyes. Sense JavaScript, les taules es veuen totes.
+// Selector Soci / No soci de les tarifes de l'Escola. Sense JavaScript es veuen totes les tarifes.
 (function () {
-  document.querySelectorAll('[data-pestanyes]').forEach(function (grup, g) {
-    var panells = grup.querySelectorAll('[data-pestanya]');
-    if (panells.length < 2) return;
-    var botons = document.createElement('div');
-    botons.className = 'btt-pestanyes-botons';
-    botons.setAttribute('role', 'tablist');
-    panells.forEach(function (p, i) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.id = 'pest-' + g + '-' + i;
-      b.textContent = p.dataset.pestanya;
-      b.setAttribute('role', 'tab');
-      p.setAttribute('role', 'tabpanel');
-      p.setAttribute('aria-labelledby', b.id);
-      b.addEventListener('click', function () { mostra(i); });
-      botons.appendChild(b);
-    });
-    function mostra(n) {
-      panells.forEach(function (p, i) { p.hidden = i !== n; });
-      botons.querySelectorAll('button').forEach(function (b, i) { b.setAttribute('aria-selected', i === n ? 'true' : 'false'); });
+  document.querySelectorAll('[data-tarifes]').forEach(function (arrel) {
+    var selector = arrel.querySelector('[data-selector]');
+    if (!selector) return;
+    var botons = selector.querySelectorAll('[data-tria]');
+    function mostra(k) {
+      arrel.querySelectorAll('[data-tarifa]').forEach(function (p) { p.hidden = p.dataset.tarifa !== k; });
+      botons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tria === k ? 'true' : 'false'); });
     }
-    grup.insertBefore(botons, grup.firstChild);
-    grup.classList.add('btt-amb-botons');
-    mostra(0);
+    botons.forEach(function (b) { b.addEventListener('click', function () { mostra(b.dataset.tria); }); });
+    selector.hidden = false;
+    arrel.classList.add('btt-amb-selector');
+    mostra('no');
   });
 })();

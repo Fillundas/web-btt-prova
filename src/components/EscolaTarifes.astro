@@ -1,65 +1,70 @@
 ---
-// Taules de tarifes de l'Escola. Les dades s'editen al panell (Escola · Tarifes).
+// Tarifes de l'Escola en blocs visuals. Un sol selector Soci / No soci. Dades: panell (Escola · Tarifes).
 import { getEntry } from 'astro:content';
 import type { Idioma } from '../lib/idioma';
 import Text from './Text.astro';
 const { l } = Astro.props as { l: Idioma };
 const d = (await getEntry('escola', 'tarifes'))!.data;
 const T = {
-  ca: { titol: 'Tarifes classes amb entrenador/a', temporada: 'Temporada', g1: 'Júnior i Iniciació/Mitjà', g2: 'Avançat',
-        noSocis: 'No socis', socis1: 'Socis i júnior (fins a 14 anys)', socis2: 'Socis', persones: 'Persones', pers: (n: number) => n === 1 ? '1 persona' : `${n} persones`,
-        hora: '1 hora', pack: 'Pack 4 classes', nota: 'Preus per persona i sessió.', desc: (x: number) => `Pack de 4 classes: descompte de ${x} € per classe.`, pendent: '[PREU]' },
-  es: { titol: 'Tarifas de clases con entrenador/a', temporada: 'Temporada', g1: 'Júnior e Iniciación/Medio', g2: 'Avanzado',
-        noSocis: 'No socios', socis1: 'Socios y júnior (hasta 14 años)', socis2: 'Socios', persones: 'Personas', pers: (n: number) => n === 1 ? '1 persona' : `${n} personas`,
-        hora: '1 hora', pack: 'Pack 4 clases', nota: 'Precios por persona y sesión.', desc: (x: number) => `Pack de 4 clases: descuento de ${x} € por clase.`, pendent: '[PRECIO]' },
-  en: { titol: 'Coached lesson prices', temporada: 'Season', g1: 'Junior and Beginner/Intermediate', g2: 'Advanced',
-        noSocis: 'Non-members', socis1: 'Members and juniors (up to 14)', socis2: 'Members', persones: 'People', pers: (n: number) => n === 1 ? '1 person' : `${n} people`,
-        hora: '1 hour', pack: '4-lesson pack', nota: 'Prices per person and session.', desc: (x: number) => `4-lesson pack: €${x} off per lesson.`, pendent: '[PRICE]' },
+  ca: { titol: 'Tarifes', temporada: 'Classes amb entrenador/a · Temporada', g1: 'Júnior i Iniciació/Mitjà', g2: 'Avançat',
+        noSoci: 'No soci', soci: 'Soci', tria: 'Tria la teva tarifa', junior: 'Els alumnes del grup Júnior (fins a 14 anys) paguen sempre la tarifa de soci.',
+        pers: (n: number) => n === 1 ? '1 persona' : `${n} persones`, hora: 'per persona i hora',
+        pack: (p: string, t: string) => `Pack 4 classes: ${t} (${p}/classe)`, desc: (x: string) => `Amb el pack de 4 classes, ${x} menys per classe.`, pendent: '[PREU]' },
+  es: { titol: 'Tarifas', temporada: 'Clases con entrenador/a · Temporada', g1: 'Júnior e Iniciación/Medio', g2: 'Avanzado',
+        noSoci: 'No socio', soci: 'Socio', tria: 'Elige tu tarifa', junior: 'Los alumnos del grupo Júnior (hasta 14 años) pagan siempre la tarifa de socio.',
+        pers: (n: number) => n === 1 ? '1 persona' : `${n} personas`, hora: 'por persona y hora',
+        pack: (p: string, t: string) => `Pack 4 clases: ${t} (${p}/clase)`, desc: (x: string) => `Con el pack de 4 clases, ${x} menos por clase.`, pendent: '[PRECIO]' },
+  en: { titol: 'Prices', temporada: 'Coached lessons · Season', g1: 'Junior and Beginner/Intermediate', g2: 'Advanced',
+        noSoci: 'Non-member', soci: 'Member', tria: 'Choose your rate', junior: 'Junior group players (up to 14) always pay the member rate.',
+        pers: (n: number) => n === 1 ? '1 person' : `${n} people`, hora: 'per person, per hour',
+        pack: (p: string, t: string) => `4-lesson pack: ${t} (${p}/lesson)`, desc: (x: string) => `With the 4-lesson pack, ${x} less per lesson.`, pendent: '[PRICE]' },
 }[l];
 const eur = (n: number) => (l === 'en' ? `€${n}` : `${n} €`);
-// Descompte del pack, si és igual a totes les files amb preu
 const descompte = (files: any[]) => {
   const v = [...new Set(files.filter((f) => f.hora != null && f.pack != null).map((f) => f.hora - f.pack))];
-  return v.length === 1 && v[0] > 0 ? v[0] : null;
+  return v.length === 1 && v[0] > 0 ? eur(v[0]) : null;
 };
 const grups = [
-  { id: 'tarifes-inicial', titol: T.g1, t: d.inicial, socis: T.socis1 },
-  { id: 'tarifes-avancat', titol: T.g2, t: d.avancat, socis: T.socis2 },
+  { id: 'tarifes-inicial', titol: T.g1, t: d.inicial },
+  { id: 'tarifes-avancat', titol: T.g2, t: d.avancat },
 ];
+const tarifes = [['no', T.noSoci], ['si', T.soci]] as const;
 ---
 <section class="btt-seccio btt-fons-blanc" id="tarifes">
-  <div class="btt-caixa">
+  <div class="btt-caixa" data-tarifes>
     <h2 class="btt-titol-2">{T.titol}</h2>
     <p class="btt-text-petit">{T.temporada} {d.temporada}</p>
-    <div class="btt-escola-grups">
-      {grups.map((g) => {
-        const desc = descompte([...g.t.no_socis, ...g.t.socis]);
-        return (
-          <div class="btt-escola-grup" id={g.id}>
-            <h3 class="btt-titol-3">{g.titol}</h3>
-            <div class="btt-pestanyes" data-pestanyes>
-              {[['no', T.noSocis, g.t.no_socis], ['si', g.socis, g.t.socis]].map(([k, nom, files]: any, i) => (
-                <div class="btt-pestanya" data-pestanya={nom}>
-                  <table class="btt-quotes">
-                    <caption>{nom}</caption>
-                    <thead><tr><th scope="col">{T.persones}</th><th scope="col">{T.hora}</th><th scope="col">{T.pack}</th></tr></thead>
-                    <tbody>
-                      {files.map((f: any) => (
-                        <tr>
-                          <th scope="row">{T.pers(f.persones)}</th>
-                          <td>{f.hora != null ? eur(f.hora) : <Text text={T.pendent} />}</td>
-                          <td>{f.pack != null ? `${eur(f.pack)} × 4 = ${eur(f.pack * 4)}` : <Text text={T.pendent} />}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              ))}
-            </div>
-            <p class="btt-text-petit">{T.nota}{desc && ` ${T.desc(desc)}`}</p>
-          </div>
-        );
-      })}
+    <div class="btt-tarifa-selector" data-selector hidden>
+      <span class="btt-meta">{T.tria}</span>
+      <div class="btt-pestanyes-botons" role="group">
+        {tarifes.map(([k, nom], i) => <button type="button" data-tria={k} aria-pressed={i === 0 ? 'true' : 'false'}>{nom}</button>)}
+      </div>
     </div>
+    <p class="btt-tarifa-avis">{T.junior}</p>
+    {grups.map((g) => (
+      <div class="btt-tarifa-grup" id={g.id}>
+        <h3 class="btt-titol-3">{g.titol}</h3>
+        {tarifes.map(([k, nom]) => {
+          const files = k === 'no' ? g.t.no_socis : g.t.socis;
+          const desc = descompte(files);
+          return (
+            <div data-tarifa={k}>
+              <p class="btt-tarifa-nom">{nom}</p>
+              <div class="btt-preus">
+                {files.map((f: any) => (
+                  <div class="btt-preu">
+                    <span class="btt-preu-pers">{T.pers(f.persones)}</span>
+                    <span class="btt-preu-xifra">{f.hora != null ? eur(f.hora) : <Text text={T.pendent} />}</span>
+                    <span class="btt-preu-unitat">{T.hora}</span>
+                    {f.pack != null && <span class="btt-preu-pack">{T.pack(eur(f.pack), eur(f.pack * 4))}</span>}
+                  </div>
+                ))}
+              </div>
+              {desc && <p class="btt-text-petit">{T.desc(desc)}</p>}
+            </div>
+          );
+        })}
+      </div>
+    ))}
   </div>
 </section>
