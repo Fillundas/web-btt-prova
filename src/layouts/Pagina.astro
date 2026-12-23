@@ -7,6 +7,8 @@ import PeuEn from '../components/Peu_en.astro';
 interface Props { l: Idioma; pagina: string; titol: string; descripcio?: string }
 const { l, pagina, titol, descripcio } = Astro.props;
 const t = T[l];
+// Versió de la publicació: obliga el navegador a baixar els estils i scripts nous després de cada canvi
+const v = '?v=' + Date.now().toString(36);
 const Peu = { ca: PeuCa, es: PeuEs, en: PeuEn }[l];
 const idiomes = [['ca', 'Català', ''], ['es', 'Español', 'es/'], ['en', 'English', 'en/']];
 ---
@@ -22,12 +24,12 @@ const idiomes = [['ca', 'Català', ''], ['es', 'Español', 'es/'], ['en', 'Engli
 <link rel="icon" type="image/png" sizes="32x32" href={t.arrel + 'favicon-32.png'}>
 <link rel="icon" type="image/png" sizes="192x192" href={t.arrel + 'favicon-192.png'}>
 <link rel="apple-touch-icon" href={t.arrel + 'apple-touch-icon.png'}>
-<link rel="stylesheet" href={t.arrel + 'estils.css'}>
-<link rel="stylesheet" href={t.arrel + 'contingut.css'}>
+<link rel="stylesheet" href={t.arrel + 'estils.css' + v}>
+<link rel="stylesheet" href={t.arrel + 'contingut.css' + v}>
 <script is:inline>document.documentElement.classList.add("btt-js");</script>
-<script is:inline src={t.arrel + 'menu.js'} defer></script>
-<script is:inline src={t.arrel + 'torneigs.js'} defer></script>
-<script is:inline src={t.arrel + 'pestanyes.js'} defer></script>
+<script is:inline src={t.arrel + 'menu.js' + v} defer></script>
+<script is:inline src={t.arrel + 'torneigs.js' + v} defer></script>
+<script is:inline src={t.arrel + 'pestanyes.js' + v} defer></script>
 </head>
 <body class="btt-pagina">
 <header class="btt-capcalera">
