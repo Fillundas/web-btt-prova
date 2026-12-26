@@ -1,24 +1,30 @@
 ---
+// Targetes de notícies: foto, categoria i data, títol, el principi del text i l'enllaç a la notícia completa.
+// Sense "pagina": les més recents (Actualitat) amb la targeta de xarxes al final. Amb "pagina": l'arxiu.
 import { noticies } from '../lib/dades';
-import { mesAny } from '../lib/idioma';
+import { mesAny, type Idioma } from '../lib/idioma';
+import { TN, A_ACTUALITAT, PER_PAGINA } from '../lib/noticies';
 import Text from './Text.astro';
-const { l } = Astro.props;
-const llista = await noticies(l);
-// Files de tres; l'última casella és la targeta de xarxes (slot)
-const caselles = [...llista, null];
-const files = [];
-for (let i = 0; i < caselles.length; i += 3) files.push(caselles.slice(i, i + 3));
+interface Props { l: Idioma; pagina?: number }
+const { l, pagina } = Astro.props;
+const tn = TN[l];
+const totes = await noticies(l);
+const llista = pagina
+  ? totes.slice(A_ACTUALITAT).slice((pagina - 1) * PER_PAGINA, pagina * PER_PAGINA)
+  : totes.slice(0, A_ACTUALITAT);
+const ambXarxes = !pagina && Astro.slots.has('default');
 ---
-{files.map((fila) => (
-  <div class="btt-fila btt-fila-3" style="gap: 40px 24px;">
-    {fila.map((n) => n ? (
-      <article class="btt-col">
-        <img class="btt-foto" style={`height: 220px;${n.enquadrament ? ` object-position: ${n.enquadrament};` : ''}`} src={n.foto} alt={n.alt}>
+<div class="btt-noticies-graella">
+  {llista.map((n) => (
+    <article class="btt-noticia-targeta">
+      <img class="btt-foto" src={n.foto} alt={n.alt} loading="lazy" style={n.enquadrament ? `object-position: ${n.enquadrament};` : undefined}>
+      <div class="btt-noticia-targeta-cos">
         <p class="btt-meta">{n.categoria}{n.data && ` · ${mesAny(n.data, l)}`}</p>
-        <h2 class="btt-noticia-titol"><Text text={n.titol} /></h2>
-        <p class="btt-text-petit btt-paragrafs"><Text text={n.text} /></p>
-      </article>
-    ) : <slot />)}
-    {Array.from({ length: 3 - fila.length }, () => <div class="btt-farciment" aria-hidden="true"></div>)}
-  </div>
-))}
+        <h2><a class="btt-noticia-titol btt-noticia-enllac" href={`actualitat/${n.slug}.html`}><Text text={n.titol} /></a></h2>
+        <p class="btt-text-petit btt-noticia-resum"><Text text={n.resum} /></p>
+        <span class="btt-noticia-llegeix" aria-hidden="true">{tn.llegeix}</span>
+      </div>
+    </article>
+  ))}
+  {ambXarxes && <slot />}
+</div>

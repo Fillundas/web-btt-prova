@@ -1,0 +1,8 @@
+---
+import NoticiaPagina from '../../components/NoticiaPagina.astro';
+import { noticies } from '../../lib/dades';
+export async function getStaticPaths() {
+  return (await noticies('ca')).map((n) => ({ params: { slug: n.slug } }));
+}
+---
+<NoticiaPagina l="ca" slug={Astro.params.slug} />

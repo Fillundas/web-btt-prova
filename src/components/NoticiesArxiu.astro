@@ -1,0 +1,28 @@
+---
+// Pàgines de "Notícies anteriors": les que ja no surten a Actualitat, de 12 en 12.
+import Pagina from '../layouts/Pagina.astro';
+import NoticiesLlista from './NoticiesLlista.astro';
+import { TN } from '../lib/noticies';
+import type { Idioma } from '../lib/idioma';
+interface Props { l: Idioma; pagina: number; total: number }
+const { l, pagina, total } = Astro.props;
+const tn = TN[l];
+const nom = (p: number) => (p === 1 ? 'noticies-anteriors' : `noticies-anteriors-${p}`);
+---
+<Pagina l={l} pagina={nom(pagina)} menuActiu="actualitat" titol={`${tn.anteriors}${pagina > 1 ? ` · ${tn.pagina} ${pagina}` : ''} · Beach Tennis Torredembarra`} descripcio={tn.anteriorsDesc}>
+<section class="btt-seccio btt-fons-blau btt-cap-pagina">
+  <div class="btt-caixa">
+    <h1 class="btt-titol-1">{tn.anteriors}</h1>
+    {total > 1 && <p class="btt-text-gran btt-blanc">{tn.pagina} {pagina} / {total}</p>}
+  </div>
+</section>
+<section class="btt-seccio btt-fons-blanc">
+  <div class="btt-caixa" style="gap: 48px;">
+    <NoticiesLlista l={l} pagina={pagina} />
+    <nav class="btt-noticies-paginacio" aria-label={tn.pagina}>
+      <a class="btt-enllac" href={pagina === 1 ? 'actualitat.html' : `${nom(pagina - 1)}.html`}>{tn.paginaAnt}</a>
+      {pagina < total && <a class="btt-enllac" href={`${nom(pagina + 1)}.html`}>{tn.paginaSeg}</a>}
+    </nav>
+  </div>
+</section>
+</Pagina>

@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import { T, type Idioma } from './idioma';
+import { textHtml, resum } from './noticies';
 
 /** Les fotos es desen com "/imatges/..."; aquí es converteixen en ruta relativa. */
 const foto = (ruta: string, l: Idioma) => (/^https?:/.test(ruta) ? ruta : T[l].arrel + ruta.replace(/^\//, ''));
@@ -15,13 +16,23 @@ export async function noticies(l: Idioma) {
     .filter((n) => !n.data.posicio)
     .sort((a, b) => (b.data.data ?? '').localeCompare(a.data.data ?? '') || b.id.localeCompare(a.id));
   for (const n of fixes) llista.splice(n.data.posicio! - 1, 0, n);
-  return llista.map(({ data: n }) => {
+  return llista.map(({ id, data: n }) => {
     const tr = l === 'ca' ? undefined : n[l];
+    const text = tr?.text || n.text;
     return {
+      /** Nom de la pàgina de la notícia: actualitat/<slug>.html */
+      slug: id,
+      /** Té títol i text propis en aquest idioma (si no, es mostra el català) */
+      traduida: l === 'ca' || !!(tr?.titol && tr?.text),
       titol: tr?.titol || n.titol,
-      text: tr?.text || n.text,
+      text,
+      html: textHtml(text),
+      resum: resum(text),
       alt: tr?.foto_descripcio || n.foto_descripcio || '',
       foto: foto(n.foto, l),
+      /** Ruta de la foto des de l'arrel de la web, per fer adreces completes (xarxes socials) */
+      fotoArrel: n.foto.replace(/^\//, ''),
+      fotosExtra: (n.fotos_extra ?? []).map((f) => ({ foto: foto(f.foto, l), descripcio: f.descripcio })),
       enquadrament: { dalt: 'center 30%', centre: undefined, baix: 'center 80%' }[n.foto_enquadrament ?? 'centre'],
       data: n.data,
       categoria: T[l].categoria[n.categoria],
