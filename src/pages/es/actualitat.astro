@@ -1,5 +1,8 @@
 ---
 import Pagina from '../../layouts/Pagina.astro';
+import { noticies } from '../../lib/dades';
+import { TN, A_ACTUALITAT } from '../../lib/noticies';
+const hiHaAnteriors = (await noticies('es')).length > A_ACTUALITAT;
 import NoticiesLlista from '../../components/NoticiesLlista.astro';
 ---
 <Pagina l="es" pagina="actualitat" titol="Actualidad · Club Esportiu Beach Tennis Torredembarra">
@@ -23,6 +26,7 @@ import NoticiesLlista from '../../components/NoticiesLlista.astro';
         </div>
       </aside>
     </NoticiesLlista>
+    {hiHaAnteriors && <p class="btt-noticies-paginacio"><a class="btt-enllac" href="noticies-anteriors.html">{TN.es.veureAnteriors}</a></p>}
   </div>
 </section>
 </Pagina>

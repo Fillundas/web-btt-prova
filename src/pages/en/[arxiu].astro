@@ -1,0 +1,15 @@
+---
+// "Notícies anteriors": noticies-anteriors.html, noticies-anteriors-2.html...
+// Només es creen quan hi ha més notícies de les que caben a Actualitat.
+import NoticiesArxiu from '../../components/NoticiesArxiu.astro';
+import { noticies } from '../../lib/dades';
+import { A_ACTUALITAT, PER_PAGINA } from '../../lib/noticies';
+export async function getStaticPaths() {
+  const total = Math.ceil(Math.max(0, (await noticies('en')).length - A_ACTUALITAT) / PER_PAGINA);
+  return Array.from({ length: total }, (_, i) => ({
+    params: { arxiu: i === 0 ? 'noticies-anteriors' : `noticies-anteriors-${i + 1}` },
+    props: { pagina: i + 1, total },
+  }));
+}
+---
+<NoticiesArxiu l="en" pagina={Astro.props.pagina} total={Astro.props.total} />

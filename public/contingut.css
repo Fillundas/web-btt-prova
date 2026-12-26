@@ -38,7 +38,8 @@
 .btt-tarifa-avis { margin-top: 16px; background: #E8F1F4; border-left: 4px solid #06455F; padding: 10px 14px; font-size: 15px; color: #06455F; }
 .btt-tarifa-grup { margin-top: 36px; display: flex; flex-direction: column; gap: 12px; }
 .btt-tarifa-grup > [data-tarifa] { display: flex; flex-direction: column; gap: 10px; }
-.btt-tarifa-grup > [data-tarifa] + [data-tarifa] { margin-top: 16px; }
+/* Només quan es veuen les dues tarifes (sense JavaScript); si no, l'espai sota el títol canviaria en triar Soci */
+.btt-tarifa-grup > [data-tarifa]:not([hidden]) + [data-tarifa]:not([hidden]) { margin-top: 16px; }
 .btt-tarifa-nom { font-weight: 700; color: #06455F; font-size: 15px; }
 [data-tarifes].btt-amb-selector .btt-tarifa-nom { display: none; }
 .btt-preus { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -60,3 +61,42 @@
   .btt-escola-inscripcio .btt-botons { width: 100%; align-items: stretch; }
   .btt-escola-inscripcio .btt-boto { white-space: normal; text-align: center; line-height: 1.3; }
 }
+
+/* Notícies: targetes (Actualitat, arxiu i "Més notícies") */
+.btt-noticies-graella { display: grid; gap: 32px 24px; }
+@media (min-width: 640px) { .btt-noticies-graella { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1025px) { .btt-noticies-graella { grid-template-columns: repeat(3, 1fr); } }
+.btt-noticia-targeta { position: relative; display: flex; flex-direction: column; gap: 12px; }
+.btt-noticia-targeta .btt-foto { height: 220px; }
+.btt-noticia-targeta-cos { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.btt-noticia-enllac::after { content: ""; position: absolute; inset: 0; } /* tota la targeta és clicable */
+.btt-noticia-targeta:hover .btt-noticia-titol, .btt-noticia-enllac:focus-visible { text-decoration: underline; }
+.btt-noticia-resum { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.btt-noticia-llegeix { margin-top: auto; padding-top: 4px; font-weight: 700; font-size: 15px; color: #06455F; }
+.btt-noticies-graella > aside { min-height: 220px; }
+.btt-noticies-paginacio { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+
+/* Notícies: pàgina de cada notícia */
+.btt-noticia-caixa { max-width: 760px; gap: 18px; }
+.btt-noticia-tornar { align-self: flex-start; font-size: 15px; }
+.btt-noticia-h1 { font-family: "BTT Titols", "Arial Narrow", sans-serif; font-weight: 700; font-size: 38px; line-height: 1.05; color: #06455F; text-transform: uppercase; }
+@media (min-width: 768px) { .btt-noticia-h1 { font-size: 52px; } }
+.btt-noticia-foto { max-height: 460px; aspect-ratio: 3 / 2; margin: 6px 0; }
+.btt-noticia-text { font-size: 17px; line-height: 1.65; color: #2E4A57; display: flex; flex-direction: column; gap: 14px; }
+.btt-noticia-text h2, .btt-noticia-text h3 { font-family: "BTT Titols", "Arial Narrow", sans-serif; font-weight: 700; color: #06455F; line-height: 1.1; margin-top: 10px; }
+.btt-noticia-text h2 { font-size: 30px; } .btt-noticia-text h3 { font-size: 24px; }
+.btt-noticia-text ul, .btt-noticia-text ol { padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.btt-noticia-text a { color: #06455F; font-weight: 700; text-decoration: underline; text-decoration-color: #F7E01F; text-decoration-thickness: 2px; }
+.btt-noticia-text blockquote { border-left: 4px solid #06455F; background: #E8F1F4; padding: 10px 16px; }
+.btt-noticia-galeria-bloc { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.btt-noticia-galeria { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (min-width: 768px) { .btt-noticia-galeria { grid-template-columns: repeat(3, 1fr); } }
+.btt-noticia-galeria img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.btt-noticia-compartir { border-top: 1px solid #C9DCE3; margin-top: 16px; padding-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+.btt-noticia-compartir-botons { display: flex; flex-wrap: wrap; gap: 10px; }
+.btt-noticia-compartir-botons button { font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
+.btt-noticia-targeta h2, .btt-noticia-targeta h3 { line-height: 1.15; }
+.btt-noticies-graella > aside { grid-column: 1 / -1; min-height: 0; }
+@media (min-width: 768px) { .btt-noticies-graella > aside { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 32px; } }
+.btt-noticia-text blockquote { margin: 0; }
+.btt-noticia-compartir-botons .btt-boto { display: inline-flex; align-items: center; justify-content: center; line-height: 1; }

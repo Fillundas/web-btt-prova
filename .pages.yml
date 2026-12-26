@@ -42,7 +42,20 @@ content:
             - { value: centre, label: Centre }
             - { value: baix, label: Baix }
       - { name: foto_descripcio, label: Descripció de la foto, type: string, description: Per a les persones que no poden veure la imatge. }
-      - { name: text, label: Text, type: text, required: true }
+      - name: text
+        label: Text
+        type: rich-text
+        required: true
+        description: "Les primeres frases surten a la llista de notícies i quan es comparteix l'enllaç: comença pel més important."
+        options: { media: false }
+      - name: fotos_extra
+        label: Fotos addicionals (opcional)
+        description: Fins a 6 fotos més, que surten al final de la notícia.
+        type: object
+        list: { max: 6 }
+        fields:
+          - { name: foto, label: Foto, type: image, required: true, options: { extensions: [jpg, jpeg, png, webp], maxsize: 3MB } }
+          - { name: descripcio, label: Descripció de la foto, type: string, description: Per a les persones que no poden veure la imatge. }
       - { name: posicio, label: Posició fixa, type: number, options: { min: 1 }, description: "Opcional. 1 = sempre la primera. Si es deixa buit, s'ordena per data." }
       - { name: visible, label: Visible a la web, type: boolean, default: true }
       - name: es
@@ -50,14 +63,14 @@ content:
         type: object
         fields:
           - { name: titol, label: Títol en castellà, type: string }
-          - { name: text, label: Text en castellà, type: text }
+          - { name: text, label: Text en castellà, type: rich-text, options: { media: false } }
           - { name: foto_descripcio, label: Descripció de la foto en castellà, type: string }
       - name: en
         label: Anglès (opcional)
         type: object
         fields:
           - { name: titol, label: Títol en anglès, type: string }
-          - { name: text, label: Text en anglès, type: text }
+          - { name: text, label: Text en anglès, type: rich-text, options: { media: false } }
           - { name: foto_descripcio, label: Descripció de la foto en anglès, type: string }
 
   - name: torneigs

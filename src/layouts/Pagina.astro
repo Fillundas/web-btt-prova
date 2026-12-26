@@ -4,8 +4,11 @@ import { T, type Idioma } from '../lib/idioma';
 import PeuCa from '../components/Peu_ca.astro';
 import PeuEs from '../components/Peu_es.astro';
 import PeuEn from '../components/Peu_en.astro';
-interface Props { l: Idioma; pagina: string; titol: string; descripcio?: string }
-const { l, pagina, titol, descripcio } = Astro.props;
+interface Props { l: Idioma; pagina: string; titol: string; descripcio?: string; menuActiu?: string; base?: string }
+// base: per a les pàgines que són dins d'una subcarpeta (les notícies, a actualitat/), "../" fa que
+// tots els enllaços relatius de la capçalera, el menú i el peu continuïn funcionant sense canviar-los.
+const { l, pagina, titol, descripcio, base } = Astro.props;
+const menuActiu = Astro.props.menuActiu ?? pagina;
 const t = T[l];
 // Versió de la publicació: obliga el navegador a baixar els estils i scripts nous després de cada canvi
 const v = '?v=' + Date.now().toString(36);
@@ -17,10 +20,12 @@ const idiomes = [['ca', 'Català', ''], ['es', 'Español', 'es/'], ['en', 'Engli
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{base && <base href={base}>}
 <!-- Versió de prova: que Google no la indexi. Cal treure aquesta línia en publicar la web definitiva. -->
 <meta name="robots" content="noindex, nofollow">
 <title>{titol}</title>
 {descripcio && <meta name="description" content={descripcio}>}
+<slot name="cap" />
 <link rel="icon" type="image/png" sizes="32x32" href={t.arrel + 'favicon-32.png'}>
 <link rel="icon" type="image/png" sizes="192x192" href={t.arrel + 'favicon-192.png'}>
 <link rel="apple-touch-icon" href={t.arrel + 'apple-touch-icon.png'}>
@@ -49,7 +54,7 @@ const idiomes = [['ca', 'Català', ''], ['es', 'Español', 'es/'], ['en', 'Engli
   <div class="btt-menu-panell" id="btt-menu-panell">
     <nav class="btt-menu" aria-label={t.menuNav}>
       {Object.entries(t.menu).map(([p, nom]) => (
-        <a class={p === pagina ? 'btt-actiu' : undefined} aria-current={p === pagina ? 'page' : undefined} href={`${p}.html`}>{nom}</a>
+        <a class={p === menuActiu ? 'btt-actiu' : undefined} aria-current={p === pagina ? 'page' : undefined} href={`${p}.html`}>{nom}</a>
       ))}
     </nav>
     <a class="btt-boto btt-boto-contorn-blau" href="comenca.html#fes-te-soci">{t.soci}</a>

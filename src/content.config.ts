@@ -20,6 +20,7 @@ const noticies = defineCollection({
     foto_enquadrament: opcional(z.enum(['dalt', 'centre', 'baix'])),
     foto_descripcio: opcional(z.string()),
     text,
+    fotos_extra: opcional(z.array(z.object({ foto: text, descripcio: opcional(z.string()) })).max(6, 'Màxim 6 fotos addicionals')),
     posicio: opcional(z.number().int().min(1)),
     visible,
     es: opcional(z.object({ titol: opcional(z.string()), text: opcional(z.string()), foto_descripcio: opcional(z.string()) })),

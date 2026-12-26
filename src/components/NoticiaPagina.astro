@@ -1,0 +1,111 @@
+---
+// Pàgina completa d'una notícia: la que es pot compartir. Es genera sola per a cada notícia del panell.
+import Pagina from '../layouts/Pagina.astro';
+import Text from './Text.astro';
+import { noticies } from '../lib/dades';
+import { T, mesAny, type Idioma } from '../lib/idioma';
+import { TN, carpeta } from '../lib/noticies';
+interface Props { l: Idioma; slug: string }
+const { l, slug } = Astro.props;
+const t = T[l], tn = TN[l];
+const totes = await noticies(l);
+const n = totes.find((x) => x.slug === slug)!;
+const altres = totes.filter((x) => x.slug !== slug).slice(0, 3);
+
+// Adreces completes, per a Google i per a la vista prèvia en compartir
+const site = Astro.site!;
+const adreca = (lang: Idioma) => new URL(`${carpeta[lang]}actualitat/${slug}.html`, site).href;
+const actual = adreca(l);
+// Si no està traduïda, la pàgina bona per a Google és la catalana
+const canonica = n.traduida ? actual : adreca('ca');
+const versions = await Promise.all((['ca', 'es', 'en'] as Idioma[]).map(async (lang) => ({ lang, ok: (await noticies(lang)).find((x) => x.slug === slug)!.traduida })));
+const imatge = /^https?:/.test(n.fotoArrel) ? n.fotoArrel : new URL(n.fotoArrel, site).href;
+const titolPagina = `${n.titol.replace(/\s*\[[^\]]*\]\s*/g, ' ').trim()} · ${t.menu.actualitat} · Beach Tennis Torredembarra`;
+const dades = {
+  '@context': 'https://schema.org', '@type': 'NewsArticle', headline: n.titol, description: n.resum, image: [imatge],
+  ...(n.data && { datePublished: n.data }), inLanguage: l, mainEntityOfPage: canonica,
+  publisher: { '@type': 'SportsOrganization', name: tn.club, logo: { '@type': 'ImageObject', url: new URL('imatges/logos/btt-logo-blau.png', site).href } },
+};
+const enllacWa = 'https://wa.me/?text=' + encodeURIComponent(`${n.titol} ${actual}`);
+const enllacFb = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(actual);
+---
+<Pagina l={l} pagina={`actualitat/${slug}`} menuActiu="actualitat" base="../" titol={titolPagina} descripcio={n.resum}>
+  <Fragment slot="cap">
+    <link rel="canonical" href={canonica}>
+    {versions.filter((v) => v.ok).map((v) => <link rel="alternate" hreflang={v.lang} href={adreca(v.lang)}>)}
+    <link rel="alternate" hreflang="x-default" href={adreca('ca')}>
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Beach Tennis Torredembarra">
+    <meta property="og:title" content={n.titol}>
+    <meta property="og:description" content={n.resum}>
+    <meta property="og:url" content={actual}>
+    <meta property="og:image" content={imatge}>
+    {n.alt && <meta property="og:image:alt" content={n.alt}>}
+    <meta property="og:locale" content={{ ca: 'ca_ES', es: 'es_ES', en: 'en_GB' }[l]}>
+    <meta name="twitter:card" content="summary_large_image">
+    {n.data && <meta property="article:published_time" content={n.data}>}
+    <script type="application/ld+json" set:html={JSON.stringify(dades)} />
+  </Fragment>
+
+  <article>
+    <section class="btt-seccio btt-fons-blanc btt-noticia">
+      <div class="btt-caixa btt-noticia-caixa">
+        <a class="btt-enllac btt-noticia-tornar" href="actualitat.html">{tn.tornar}</a>
+        <p class="btt-meta">{n.categoria}{n.data && ` · ${mesAny(n.data, l)}`}</p>
+        <h1 class="btt-noticia-h1"><Text text={n.titol} /></h1>
+        <img class="btt-foto btt-noticia-foto" src={n.foto} alt={n.alt} style={n.enquadrament ? `object-position: ${n.enquadrament};` : undefined}>
+        <div class="btt-noticia-text" set:html={n.html} />
+
+        {n.fotosExtra.length > 0 && (
+          <div class="btt-noticia-galeria-bloc">
+            <h2 class="btt-titol-3">{tn.fotos}</h2>
+            <div class="btt-noticia-galeria">
+              {n.fotosExtra.map((f, i) => (
+                <a href={f.foto} target="_blank" rel="noopener"><img src={f.foto} alt={f.descripcio || tn.fotoN(i + 1, n.titol)} loading="lazy"></a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div class="btt-noticia-compartir">
+          <p class="btt-tarifa-tria">{tn.comparteix}</p>
+          <div class="btt-noticia-compartir-botons">
+            <a class="btt-boto btt-boto-contorn-blau" href={enllacWa} target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btt-boto btt-boto-contorn-blau" href={enllacFb} target="_blank" rel="noopener">Facebook</a>
+            <button class="btt-boto btt-boto-contorn-blau" type="button" data-copia={actual} data-copiat={tn.copiat}>{tn.copia}</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  {altres.length > 0 && (
+    <section class="btt-seccio btt-fons-clar">
+      <div class="btt-caixa">
+        <h2 class="btt-titol-2">{tn.mes}</h2>
+        <div class="btt-noticies-graella">
+          {altres.map((a) => (
+            <article class="btt-noticia-targeta">
+              <img class="btt-foto" src={a.foto} alt={a.alt} loading="lazy" style={a.enquadrament ? `object-position: ${a.enquadrament};` : undefined}>
+              <div class="btt-noticia-targeta-cos">
+                <p class="btt-meta">{a.categoria}{a.data && ` · ${mesAny(a.data, l)}`}</p>
+                <h3><a class="btt-noticia-titol btt-noticia-enllac" href={`actualitat/${a.slug}.html`}><Text text={a.titol} /></a></h3>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+  <script is:inline>
+    document.querySelectorAll('[data-copia]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var text = b.textContent;
+        navigator.clipboard.writeText(b.dataset.copia).then(function () {
+          b.textContent = b.dataset.copiat;
+          setTimeout(function () { b.textContent = text; }, 2500);
+        });
+      });
+    });
+  </script>
+</Pagina>

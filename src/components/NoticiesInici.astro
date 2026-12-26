@@ -10,7 +10,7 @@ const estil = (n: any, alt: string) => `height: ${alt};${n.enquadrament ? ` obje
     <div class="btt-col">
       <img class="btt-foto" style={estil(gran, '320px')} src={gran.foto} alt={gran.alt}>
       <p class="btt-meta">{gran.categoria}</p>
-      <h3><a class="btt-noticia-titol btt-noticia-titol-gran" href="actualitat.html"><Text text={gran.titol} /></a></h3>
+      <h3><a class="btt-noticia-titol btt-noticia-titol-gran" href={`actualitat/${gran.slug}.html`}><Text text={gran.titol} /></a></h3>
     </div>
   )}
   <div class="btt-col" style="gap: 12px;">
@@ -18,7 +18,7 @@ const estil = (n: any, alt: string) => `height: ${alt};${n.enquadrament ? ` obje
       <Fragment>
         <img class="btt-foto" style={estil(n, '150px') + (i ? ' margin-top: 12px;' : '')} src={n.foto} alt={n.alt}>
         <p class="btt-meta">{n.categoria}</p>
-        <h3><a class="btt-noticia-titol" href="actualitat.html"><Text text={n.titol} /></a></h3>
+        <h3><a class="btt-noticia-titol" href={`actualitat/${n.slug}.html`}><Text text={n.titol} /></a></h3>
       </Fragment>
     ))}
   </div>
