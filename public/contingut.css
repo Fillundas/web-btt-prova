@@ -100,3 +100,4 @@
 @media (min-width: 768px) { .btt-noticies-graella > aside { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 32px; } }
 .btt-noticia-text blockquote { margin: 0; }
 .btt-noticia-compartir-botons .btt-boto { display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+.btt-noticia-compartir-botons .btt-boto-principal { padding: 10px 20px; font-size: 15px; }

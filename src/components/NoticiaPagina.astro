@@ -70,6 +70,7 @@ const enllacFb = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComp
         <div class="btt-noticia-compartir">
           <p class="btt-tarifa-tria">{tn.comparteix}</p>
           <div class="btt-noticia-compartir-botons">
+            <button class="btt-boto btt-boto-principal" type="button" data-comparteix={actual} data-titol={n.titol} hidden>{tn.comparteixBoto}</button>
             <a class="btt-boto btt-boto-contorn-blau" href={enllacWa} target="_blank" rel="noopener">WhatsApp</a>
             <a class="btt-boto btt-boto-contorn-blau" href={enllacFb} target="_blank" rel="noopener">Facebook</a>
             <button class="btt-boto btt-boto-contorn-blau" type="button" data-copia={actual} data-copiat={tn.copiat}>{tn.copia}</button>
@@ -98,6 +99,14 @@ const enllacFb = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComp
     </section>
   )}
   <script is:inline>
+    // "Comparteix…": obre el menú de compartir del telèfon (només es mostra on el navegador ho permet, sobretot al mòbil)
+    var bc = document.querySelector('[data-comparteix]');
+    if (bc && navigator.share && matchMedia('(pointer: coarse)').matches) {
+      bc.hidden = false;
+      bc.addEventListener('click', function () {
+        navigator.share({ title: bc.dataset.titol, url: bc.dataset.comparteix }).catch(function () {});
+      });
+    }
     document.querySelectorAll('[data-copia]').forEach(function (b) {
       b.addEventListener('click', function () {
         var text = b.textContent;
