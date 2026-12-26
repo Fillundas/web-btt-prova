@@ -1,10 +1,26 @@
 {
-  "titol": "[PROVA] La meva primera notícia",
-  "data": "2026-12-21",
+  "titol": "[PROVA] El club estrena la nova pàgina de notícies",
+  "data": "2026-12-26",
   "categoria": "club",
   "foto": "/imatges/btt-campionat-espanya.jpg",
   "foto_enquadrament": "centre",
   "foto_descripcio": "Jugadors del club a la Platja de la Paella",
-  "text": "Aquesta és una notícia de prova per comprovar que la Junta pot publicar des del panell, sense tocar el codi.\n\nSi la veus a la web, tot funciona. Som-hi Torre!",
-  "visible": true
+  "text": "El Club Esportiu Beach Tennis Torredembarra estrena una nova manera de publicar notícies: cada notícia té ara la seva pròpia pàgina i es pot compartir amb un sol clic.\n\n## Què canvia\n\nFins ara totes les notícies sortien senceres a la pàgina d'Actualitat. A partir d'ara, a la llista només hi veuràs **el principi de cada notícia**, i amb el botó *Llegeix la notícia* hi pots entrar per llegir-la completa.\n\nLes novetats principals són:\n\n- Cada notícia té una adreça pròpia per compartir\n- El text pot tenir títols, negretes, llistes i enllaços\n- Es poden afegir fins a sis fotos més al final\n\n### Com compartir-la\n\nAl final de cada notícia trobaràs els botons per enviar-la per WhatsApp, Facebook o copiar l'enllaç. Al mòbil, el botó **Comparteix…** obre totes les aplicacions del telèfon.\n\n> Volem que tothom pugui seguir l'actualitat del club i compartir-la fàcilment.\n\nMentrestant, pots seguir-nos també a [Instagram](https://www.instagram.com/beachtennistorredembarra/).\n\nSom-hi Torre!",
+  "fotos_extra": [
+    {
+      "foto": "/imatges/btt-partides-obertes-dijous.jpg",
+      "descripcio": "jugadoras deñ Beach Tennis Torredembarra en la playa de la Paella"
+    }
+  ],
+  "visible": true,
+  "es": {
+    "titol": "[PRUEBA] El club estrena la nueva página de noticias",
+    "text": "El Club Esportiu Beach Tennis Torredembarra estrena una nueva forma de publicar noticias: cada noticia tiene ahora su propia página y se puede compartir con un solo clic.\n\n## Qué cambia\n\nHasta ahora todas las noticias salían enteras en la página de Actualidad. A partir de ahora, en la lista solo verás **el principio de cada noticia**, y con el botón *Leer la noticia* puedes entrar para leerla completa.\n\nLas principales novedades son:\n\n- Cada noticia tiene una dirección propia para compartir\n- El texto puede tener títulos, negritas, listas y enlaces\n- Se pueden añadir hasta seis fotos más al final\n\n### Cómo compartirla\n\nAl final de cada noticia encontrarás los botones para enviarla por WhatsApp, Facebook o copiar el enlace. En el móvil, el botón **Compartir…** abre todas las aplicaciones del teléfono.\n\n> Queremos que todo el mundo pueda seguir la actualidad del club y compartirla fácilmente.\n\nMientras tanto, puedes seguirnos también en [Instagram](https://www.instagram.com/beachtennistorredembarra/).\n\n¡Vamos Torre!",
+    "foto_descripcio": "Jugadores del club en la Playa de la Paella"
+  },
+  "en": {
+    "titol": "[TEST] The club launches its new news page",
+    "text": "Club Esportiu Beach Tennis Torredembarra is launching a new way to publish news: every story now has its own page and can be shared with a single tap.\n\n## What's new\n\nUntil now, every story appeared in full on the News page. From now on, the list will only show **the beginning of each story**, and the *Read more* button takes you to the full article.\n\nThe main changes are:\n\n- Every story has its own address to share\n- The text can include headings, bold, lists and links\n- Up to six extra photos can be added at the end\n\n### How to share it\n\nAt the end of each story you'll find buttons to send it by WhatsApp or Facebook, or to copy the link. On your phone, the **Share…** button opens all the apps on your device.\n\n> We want everyone to be able to follow the club's news and share it easily.\n\nIn the meantime, you can also follow us on [Instagram](https://www.instagram.com/beachtennistorredembarra/).\n\nCome on Torre!",
+    "foto_descripcio": "Club players on Paella Beach"
+  }
 }
